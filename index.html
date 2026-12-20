@@ -1,314 +1,836 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Niranjan Sabarinath - Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ninjxx · Creative Frontend</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-obsidian: #07090d;
+      --bg-slate: #0e121a;
+      --accent-copper: #f59e0b;
+      --accent-amber: #fbbf24;
+      --text-light: #e6edf5;
+      --text-muted: #8b9bb4;
+      --border-subtle: #1e2633;
+      --pcb-trace: #2a3342;
+      --card-bg: rgba(14, 18, 26, 0.75);
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-light);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* PCB trace grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(var(--pcb-trace) 1px, transparent 1px),
+        linear-gradient(90deg, var(--pcb-trace) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Three.js canvas container */
+    #hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Layout wrappers */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-copper);
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding-top: 4rem;
+    }
+
+    .hero .mono-label {
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.05;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent-copper);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent-copper);
+      color: var(--bg-obsidian);
+      border-color: var(--accent-copper);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-light);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-copper);
+      color: var(--accent-copper);
+      transform: translateY(-2px);
+    }
+
+    /* Section spacing */
+    .section {
+      padding: 7rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header .mono-label {
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    /* Skills / Hardware grid */
+    .hardware-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .hardware-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1.8rem;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .hardware-card:hover {
+      border-color: var(--accent-copper);
+      transform: translateY(-4px);
+    }
+
+    .hardware-card .icon {
+      color: var(--accent-copper);
+      margin-bottom: 1.2rem;
+      width: 32px;
+      height: 32px;
+    }
+
+    .hardware-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .hardware-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .spec-list {
+      margin-top: 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .spec-list span {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      padding: 0.25rem 0.7rem;
+      border-radius: 3px;
+      color: var(--accent-copper);
+    }
+
+    /* Projects */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .project-card:hover {
+      border-color: var(--accent-copper);
+      transform: translateY(-6px);
+    }
+
+    .project-card .project-body {
+      padding: 1.8rem;
+    }
+
+    .project-card .mono-label {
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .project-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tags span {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-copper);
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.15);
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent-copper);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: gap 0.2s ease;
+    }
+
+    .project-link:hover {
+      gap: 0.8rem;
+    }
+
+    /* About / Contact */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .container {
+        padding: 0 1.25rem;
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+      .section {
+        padding: 4rem 0;
+      }
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .contact-info {
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .contact-item .icon {
+      color: var(--accent-copper);
+      width: 20px;
+      height: 20px;
+    }
+
+    .contact-item a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent-copper);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Scroll reveal init */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    /* Accent line */
+    .accent-line {
+      width: 48px;
+      height: 2px;
+      background: var(--accent-copper);
+      margin: 1.2rem 0;
+    }
+  </style>
 </head>
 <body>
-    <!-- Modern Header -->
-    <header class="header">
-        <div class="header-content">
-            <h1 class="animate-on-scroll">NIRANJAN<br>SABARINATH</h1>
-            <p class="animate-on-scroll delay-1">CREATIVE DEVELOPER & UI/UX DESIGNER</p>
-        </div>
-        <div class="header-scroll">
-            <i class="fas fa-chevron-down"></i>
-        </div>
-    </header>
+  <!-- Three.js canvas -->
+  <canvas id="hero-canvas"></canvas>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#">Niranjan</a>
-            </div>
-            <div class="nav-menu">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#contact" class="nav-link">Contact</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                    <i class="fas fa-sun sun"></i>
-                    <i class="fas fa-moon moon"></i>
-                </button>
-            </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="mono-label">// creative frontend engineer</span>
+        <h1>
+          Designing<br>
+          <span class="accent">interfaces</span> that<br>
+          feel like hardware.
+        </h1>
+        <p>
+          I'm Ninjxx — I build dark, tactile, high-performance web experiences with obsessive attention to detail. 
+          Full-stack capable, frontend obsessed.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            <i data-lucide="arrow-down"></i> View Work
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i data-lucide="mail"></i> Get in Touch
+          </a>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <!-- Alternative Hero Section with better photo container -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="animate-on-scroll">Crafting Digital Experiences</h1>
-                <p class="animate-on-scroll delay-1">
-                    Hi, I'm <span class="name-highlight">Niranjan Sabarinath</span>, a passionate developer and designer 
-                    creating beautiful, functional websites and applications that make a difference.
-                </p>
-                <div class="cta-buttons">
-                    <a href="#projects" class="cta-button animate-on-scroll delay-2">View My Work</a>
-                    <a href="#contact" class="cta-button secondary animate-on-scroll delay-3">Get In Touch</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="profile-card animate-on-scroll delay-4">
-                    <div class="profile-image-wrapper">
-                        <div class="profile-image-container">
-                            <img src="profile-photo.png" alt="Niranjan Sabarinath" class="profile-image">
-                            <div class="status-indicator" title="Available for work"></div>
-                        </div>
-                    </div>
-                    <h3>Niranjan Sabarinath</h3>
-                    <p>Full Stack Developer</p>
-                    <div class="social-links">
-                        <a href="mailto:niranjansabarinath@gmail.com" title="Email">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="https://github.com/ninjxx" target="_blank" title="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/niranjan-sabarinath/" target="_blank" title="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://www.instagram.com/niranjan_sabarinath" target="_blank" title="Instagram">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>  
-    
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="section-container">
-            <h2 class="section-title animate-on-scroll">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card animate-on-scroll ecommerce-project" onclick="openEcommerceProject()">
-                    <div class="project-image">
-                        <i class="fas fa-shopping-cart"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>E-Commerce Platform</h3>
-                        <p>A full-stack e-commerce solution with React, Node.js, and MongoDB</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">MongoDB</span>
-                            <span class="tech-tag">Express</span>
-                        </div>
-                        <div class="project-actions">
-                            <button class="project-btn primary" onclick="openEcommerceProject()">
-                                <i class="fas fa-external-link-alt"></i>
-                                Live Demo
-                            </button>
-                            <button class="project-btn secondary" onclick="event.stopPropagation(); showProjectDetails('ecommerce')">
-                                <i class="fas fa-info-circle"></i>
-                                Details
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card animate-on-scroll delay-1" onclick="showProjectDetails('fitness')">
-                    <div class="project-image">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Fitness App</h3>
-                        <p>Cross-platform mobile application for workout tracking and planning</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">React Native</span>
-                            <span class="tech-tag">Firebase</span>
-                            <span class="tech-tag">Redux</span>
-                            <span class="tech-tag">TypeScript</span>
-                        </div>
-                        <div class="project-actions">
-                            <button class="project-btn secondary" onclick="event.stopPropagation(); showProjectDetails('fitness')">
-                                <i class="fas fa-info-circle"></i>
-                                Details
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card animate-on-scroll delay-2" onclick="showProjectDetails('analytics')">
-                    <div class="project-image">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Analytics Dashboard</h3>
-                        <p>Real-time data visualization dashboard for business metrics</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Vue.js</span>
-                            <span class="tech-tag">D3.js</span>
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">FastAPI</span>
-                        </div>
-                        <div class="project-actions">
-                            <button class="project-btn secondary" onclick="event.stopPropagation(); showProjectDetails('analytics')">
-                                <i class="fas fa-info-circle"></i>
-                                Details
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Modal -->
-    <div id="projectModal" class="project-modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal()">&times;</span>
-            <div id="modalContent">
-                <!-- Content will be loaded here -->
-            </div>
-        </div>
+      </div>
     </div>
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="section-container">
-            <h2 class="section-title animate-on-scroll">Skills & Expertise</h2>
-            <div class="skills-container">
-                <div class="skill-category animate-on-scroll">
-                    <div class="skill-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>Frontend Development</h3>
-                    <ul class="skill-list">
-                        <li>React <div class="skill-level"><div class="skill-progress" style="width: 90%"></div></div></li>
-                        <li>Vue.js <div class="skill-level"><div class="skill-progress" style="width: 85%"></div></div></li>
-                        <li>JavaScript <div class="skill-level"><div class="skill-progress" style="width: 95%"></div></div></li>
-                        <li>CSS/SCSS <div class="skill-level"><div class="skill-progress" style="width: 90%"></div></div></li>
-                    </ul>
-                </div>
-                <div class="skill-category animate-on-scroll delay-1">
-                    <div class="skill-icon">
-                        <i class="fas fa-server"></i>
-                    </div>
-                    <h3>Backend Development</h3>
-                    <ul class="skill-list">
-                        <li>Node.js <div class="skill-level"><div class="skill-progress" style="width: 88%"></div></div></li>
-                        <li>Python <div class="skill-level"><div class="skill-progress" style="width: 85%"></div></div></li>
-                        <li>MongoDB <div class="skill-level"><div class="skill-progress" style="width: 80%"></div></div></li>
-                        <li>PostgreSQL <div class="skill-level"><div class="skill-progress" style="width: 75%"></div></div></li>
-                    </ul>
-                </div>
-                <div class="skill-category animate-on-scroll delay-2">
-                    <div class="skill-icon">
-                        <i class="fas fa-pencil-ruler"></i>
-                    </div>
-                    <h3>Design & Tools</h3>
-                    <ul class="skill-list">
-                        <li>UI/UX Design <div class="skill-level"><div class="skill-progress" style="width: 85%"></div></div></li>
-                        <li>Figma <div class="skill-level"><div class="skill-progress" style="width: 90%"></div></div></li>
-                        <li>Adobe Creative Suite <div class="skill-level"><div class="skill-progress" style="width: 80%"></div></div></li>
-                        <li>Git & GitHub <div class="skill-level"><div class="skill-progress" style="width: 95%"></div></div></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+  </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="section-container">
-            <h2 class="section-title animate-on-scroll">Get In Touch</h2>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <div class="contact-item animate-on-scroll">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h3>Email</h3>
-                            <p>niranjansabarinath@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item animate-on-scroll delay-1">
-                        <div class="contact-icon">
-                            <i class="fab fa-instagram"></i>
-                        </div>
-                        <div>
-                            <h3>Instagram</h3>
-                            <p>@niranjan_sabarinath</p>
-                        </div>
-                    </div>
-                    <div class="contact-item animate-on-scroll delay-2">
-                        <div class="contact-icon">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <div>
-                            <h3>GitHub</h3>
-                            <p>github.com/ninjxx</p>
-                        </div>
-                    </div>
-                    <div class="contact-item animate-on-scroll delay-3">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div>
-                            <h3>Location</h3>
-                            <p>Kerala, India</p>
-                        </div>
-                    </div>
-                </div>
-                <form class="contact-form">
-                    <div class="form-group animate-on-scroll">
-                        <input type="text" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group animate-on-scroll delay-1">
-                        <input type="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group animate-on-scroll delay-2">
-                        <textarea placeholder="Your Message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="animate-on-scroll delay-3">Send Message</button>
-                </form>
-            </div>
+  <!-- SKILLS / HARDWARE -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="mono-label">// technical stack</span>
+        <h2>Built on solid hardware.</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="hardware-grid">
+        <div class="hardware-card reveal">
+          <i data-lucide="code-2" class="icon"></i>
+          <h3>Frontend Architecture</h3>
+          <p>Component-driven, type-safe, and accessible. I build interfaces that scale from prototype to production.</p>
+          <div class="spec-list">
+            <span>React</span>
+            <span>TypeScript</span>
+            <span>Next.js</span>
+            <span>Vue</span>
+          </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>Niranjan Sabarinath</h3>
-                <p>Creating digital experiences that inspire and engage users through innovative design and development.</p>
-                <div class="social-links">
-                    <a href="niranjansabarinath@gmail.com"><i class="fas fa-envelope"></i></a>
-                    <a href="https://github.com/ninjxx"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/niranjan-sabarinath/"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/niranjan_sabarinath"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <h3>Quick Links</h3>
-                <a href="#home">Home</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <div class="footer-section">
-                <h3>Contact Info</h3>
-                <p><i class="fas fa-envelope"></i> niranjansabarinath@gmail.com</p>
-                <p><i class="fab fa-instagram"></i> @niranjan_sabarinath</p>
-                <p><i class="fab fa-github"></i> ninjxx</p>
-                <p><i class="fas fa-map-marker-alt"></i> Kerala, India</p>
-            </div>
+        <div class="hardware-card reveal">
+          <i data-lucide="box" class="icon"></i>
+          <h3>3D & Motion</h3>
+          <p>WebGL scenes, scroll-driven narratives, and micro-interactions that feel physical and intentional.</p>
+          <div class="spec-list">
+            <span>Three.js</span>
+            <span>GSAP</span>
+            <span>WebGL</span>
+            <span>Shaders</span>
+          </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 Niranjan Sabarinath. All rights reserved.</p>
+        <div class="hardware-card reveal">
+          <i data-lucide="server" class="icon"></i>
+          <h3>Backend & Infra</h3>
+          <p>APIs, databases, and deployment pipelines. I ship full-stack features end-to-end.</p>
+          <div class="spec-list">
+            <span>Node.js</span>
+            <span>Python</span>
+            <span>PostgreSQL</span>
+            <span>Docker</span>
+          </div>
         </div>
-    </footer>
+        <div class="hardware-card reveal">
+          <i data-lucide="palette" class="icon"></i>
+          <h3>Design Systems</h3>
+          <p>Token-based theming, accessible component libraries, and visual languages that stay consistent.</p>
+          <div class="spec-list">
+            <span>Figma</span>
+            <span>Tailwind</span>
+            <span>Storybook</span>
+            <span>Radix</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Scroll to top button -->
-    <button class="scroll-top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="mono-label">// selected work</span>
+        <h2>Shipped & battle-tested.</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="project-grid">
+        <div class="project-card reveal">
+          <div class="project-body">
+            <span class="mono-label">// 01 · dashboard</span>
+            <h3>Flux Capacitor</h3>
+            <p>Real-time observability dashboard with WebGL visualizations, streaming data, and a dark industrial UI.</p>
+            <div class="project-tags">
+              <span>React</span>
+              <span>Three.js</span>
+              <span>WebSockets</span>
+              <span>D3</span>
+            </div>
+            <a href="#" class="project-link">
+              <i data-lucide="external-link"></i> View case study
+            </a>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-body">
+            <span class="mono-label">// 02 · e-commerce</span>
+            <h3>Copper & Co.</h3>
+            <p>Headless commerce storefront with 3D product previews, smooth cart transitions, and sub-second page loads.</p>
+            <div class="project-tags">
+              <span>Next.js</span>
+              <span>GSAP</span>
+              <span>Shopify</span>
+              <span>Tailwind</span>
+            </div>
+            <a href="#" class="project-link">
+              <i data-lucide="external-link"></i> View case study
+            </a>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-body">
+            <span class="mono-label">// 03 · developer tool</span>
+            <h3>PCB Studio</h3>
+            <p>Browser-based PCB layout visualizer with interactive 3D board inspection and real-time design rule checking.</p>
+            <div class="project-tags">
+              <span>WebGL</span>
+              <span>TypeScript</span>
+              <span>WASM</span>
+              <span>Vite</span>
+            </div>
+            <a href="#" class="project-link">
+              <i data-lucide="external-link"></i> View case study
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <!-- ABOUT / CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="mono-label">// about & contact</span>
+        <h2>Let's build something.</h2>
+        <div class="accent-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a creative frontend engineer with a background in industrial design. 
+            I care about the small things: the weight of a button press, the rhythm of a scroll animation, 
+            the contrast of a mono label against a dark surface.
+          </p>
+          <p>
+            Currently available for freelance projects and full-time roles. 
+            I work best with teams that value craft, performance, and visual integrity.
+          </p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i data-lucide="mail" class="icon"></i>
+              <a href="mailto:hello@ninjxx.dev">hello@ninjxx.dev</a>
+            </div>
+            <div class="contact-item">
+              <i data-lucide="github" class="icon"></i>
+              <a href="https://github.com/ninjxx" target="_blank" rel="noopener">github.com/ninjxx</a>
+            </div>
+            <div class="contact-item">
+              <i data-lucide="twitter" class="icon"></i>
+              <a href="https://twitter.com/ninjxx" target="_blank" rel="noopener">@ninjxx</a>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div style="background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 2rem; backdrop-filter: blur(4px);">
+            <span class="mono-label" style="display: block; margin-bottom: 1.2rem;">// system status</span>
+            <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); line-height: 2;">
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.6rem; margin-bottom: 0.6rem;">
+                <span>Availability</span>
+                <span style="color: #22c55e;">● Open to work</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.6rem; margin-bottom: 0.6rem;">
+                <span>Location</span>
+                <span>Remote / Worldwide</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.6rem; margin-bottom: 0.6rem;">
+                <span>Response time</span>
+                <span>&lt; 24 hours</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Current stack</span>
+                <span style="color: var(--accent-copper);">TypeScript · React · Three.js</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>© 2025 ninjxx · built with Three.js, GSAP &amp; too much coffee</span>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Initialize Lucide icons ----
+    lucide.createIcons();
+
+    // ---- Three.js Hero Background ----
+    (function initThree() {
+      const canvas = document.getElementById('hero-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, 0, 12);
+
+      // ---- Floating geometric objects (hardware-inspired) ----
+      const group = new THREE.Group();
+
+      // Central torus knot (amber)
+      const knotGeo = new THREE.TorusKnotGeometry(1.2, 0.35, 128, 16);
+      const knotMat = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        emissive: 0x2a1a05,
+        roughness: 0.3,
+        metalness: 0.8,
+        wireframe: false,
+        transparent: true,
+        opacity: 0.9
+      });
+      const knot = new THREE.Mesh(knotGeo, knotMat);
+      knot.rotation.x = 0.4;
+      knot.rotation.y = 0.8;
+      group.add(knot);
+
+      // Outer wireframe ring
+      const ringGeo = new THREE.TorusGeometry(3.2, 0.06, 32, 120);
+      const ringMat = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        emissive: 0x2a1a05,
+        roughness: 0.5,
+        metalness: 0.6,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.35
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.rotation.z = 0.3;
+      group.add(ring);
+
+      // Small floating spheres / nodes
+      const nodeMaterial = new THREE.MeshStandardMaterial({
+        color: 0xfbbf24,
+        emissive: 0x3a2a05,
+        roughness: 0.4,
+        metalness: 0.7
+      });
+      const positions = [
+        [3.5, 1.2, -1], [-2.8, 2.0, 1.5], [2.0, -2.5, -2],
+        [-3.2, -1.8, 2.2], [0.5, 3.0, -1.8], [-1.5, -3.0, -1.2]
+      ];
+      positions.forEach(([x, y, z]) => {
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), nodeMaterial);
+        sphere.position.set(x, y, z);
+        group.add(sphere);
+      });
+
+      // Thin connecting lines between nodes (PCB trace feel)
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x2a3342, transparent: true, opacity: 0.5 });
+      for (let i = 0; i < positions.length; i++) {
+        for (let j = i + 1; j < positions.length; j++) {
+          const points = [
+            new THREE.Vector3(...positions[i]),
+            new THREE.Vector3(...positions[j])
+          ];
+          const geo = new THREE.BufferGeometry().setFromPoints(points);
+          const line = new THREE.Line(geo, lineMat);
+          group.add(line);
+        }
+      }
+
+      group.position.set(2.5, 0.3, -2);
+      scene.add(group);
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0x404060);
+      scene.add(ambientLight);
+
+      const dirLight = new THREE.DirectionalLight(0xf59e0b, 1.2);
+      dirLight.position.set(5, 5, 5);
+      scene.add(dirLight);
+
+      const backLight = new THREE.PointLight(0xf59e0b, 0.8, 30);
+      backLight.position.set(-5, -3, -5);
+      scene.add(backLight);
+
+      // ---- Animation ----
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        const t = clock.getElapsedTime();
+
+        // Gentle auto-rotation
+        group.rotation.y = t * 0.15 + mouseX * 0.3;
+        group.rotation.x = Math.sin(t * 0.3) * 0.15 + mouseY * 0.2;
+
+        // Ring subtle pulse
+        ring.rotation.z = t * 0.08;
+        ring.scale.setScalar(1 + Math.sin(t * 0.8) * 0.03);
+
+        // Knot subtle breathing
+        knot.scale.setScalar(1 + Math.sin(t * 1.2) * 0.04);
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      // ---- Resize handler ----
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    })();
+
+    // ---- GSAP ScrollTrigger animations ----
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Reveal elements on scroll
+    const revealElements = document.querySelectorAll('.reveal');
+    revealElements.forEach((el) => {
+      gsap.to(el, {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    });
+
+    // Hero content entrance
+    gsap.from('.hero-content .mono-label', {
+      opacity: 0,
+      y: 20,
+      duration: 0.8,
+      delay: 0.2,
+      ease: 'power3.out',
+    });
+    gsap.from('.hero h1', {
+      opacity: 0,
+      y: 40,
+      duration: 1,
+      delay: 0.35,
+      ease: 'power3.out',
+    });
+    gsap.from('.hero p', {
+      opacity: 0,
+      y: 30,
+      duration: 0.9,
+      delay: 0.55,
+      ease: 'power3.out',
+    });
+    gsap.from('.hero-cta .btn', {
+      opacity: 0,
+      y: 20,
+      duration: 0.8,
+      delay: 0.75,
+      stagger: 0.12,
+      ease: 'power3.out',
+    });
+  </script>
 </body>
 </html>
