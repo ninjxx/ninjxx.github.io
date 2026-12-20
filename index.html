@@ -347,6 +347,1861 @@ canvas{ display:block; }
   margin:0 auto;
 }
 
+/* ============================================================
+   HERO GRID + PORTRAIT
+   ============================================================ */
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(240px, 340px);
+  gap:clamp(28px, 5vw, 64px);
+  align-items:center;
+}
+
+.hero-copy{ min-width:0; }
+
+.hero-portrait{
+  position:relative;
+  justify-self:end;
+  width:100%;
+  max-width:340px;
+  isolation:isolate;
+}
+
+.portrait-frame{ position:relative; width:100%; }
+
+/* soft dual-tone ambient glow behind the cutout */
+.hero-portrait::before{
+  content:'';
+  position:absolute;
+  inset:-14% -18% -6%;
+  z-index:-1;
+  background:
+    radial-gradient(closest-side at 38% 42%, rgba(245,158,11,.16), transparent 72%),
+    radial-gradient(closest-side at 68% 58%, rgba(6,182,212,.12), transparent 74%);
+  filter:blur(26px);
+  pointer-events:none;
+}
+
+.portrait-frame img{
+  display:block;
+  width:100%;
+  height:auto;
+  /* copper rim on the left, cyan rim on the right, deep contact shadow */
+  filter:
+    drop-shadow(-2px 0 0 rgba(245,158,11,.32))
+    drop-shadow(2px 0 0 rgba(6,182,212,.24))
+    drop-shadow(0 28px 54px rgba(0,0,0,.7));
+  /* fade the torso into the page so there's no hard bottom edge */
+  -webkit-mask-image:linear-gradient(to bottom, #000 74%, rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom, #000 74%, rgba(0,0,0,0) 100%);
+  user-select:none;
+  -webkit-user-drag:none;
+  transition:transform .5s ease;
+}
+
+.hero-portrait:hover .portrait-frame img{ transform:translateY(-4px); }
+
+/* fallback tile if the image path is wrong */
+.portrait-monogram{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:3 / 4;
+  width:100%;
+  border-radius:18px;
+  border:1px solid var(--border);
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(245,158,11,.16), transparent 60%),
+    linear-gradient(160deg, rgba(19,24,33,.9), rgba(11,14,20,.85));
+  font-family:var(--head);
+  font-size:clamp(2.4rem, 6vw, 3.4rem);
+  font-weight:700;
+  letter-spacing:.06em;
+  color:rgba(245,158,11,.85);
+  text-shadow:0 0 26px rgba(245,158,11,.45);
+}
+.hero-portrait.no-photo .portrait-frame img{ display:none; }
+.hero-portrait.no-photo .portrait-monogram{ display:flex; }
+
+/* ============================================================
+   HERO TEXT ELEMENTS
+   ============================================================ */
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:#a9b4c6;
+  padding:8px 15px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(14,18,26,.72);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  margin-bottom:26px;
+}
+
+.pill .dot{
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 10px rgba(6,182,212,.9);
+  animation:pulse 2.4s cubic-bezier(.4,0,.6,1) infinite;
+  flex:0 0 auto;
+}
+
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(6,182,212,.55), 0 0 10px rgba(6,182,212,.9); }
+  70%{ box-shadow:0 0 0 9px rgba(6,182,212,0), 0 0 10px rgba(6,182,212,.9); }
+  100%{ box-shadow:0 0 0 0 rgba(6,182,212,0), 0 0 10px rgba(6,182,212,.9); }
+}
+
+.hero h1{
+  font-size:clamp(2.5rem, 7.2vw, 5rem);
+  font-weight:700;
+  letter-spacing:-0.035em;
+  background:linear-gradient(180deg, #ffffff 0%, #b6c0d0 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:14px;
+}
+
+.hero-sub{
+  font-family:var(--head);
+  font-weight:500;
+  font-size:clamp(1.02rem, 2.3vw, 1.42rem);
+  letter-spacing:.005em;
+  color:var(--copper);
+  margin-bottom:22px;
+}
+
+.hero-intro{
+  max-width:640px;
+  color:var(--muted);
+  font-size:clamp(.95rem, 1.6vw, 1.03rem);
+  line-height:1.78;
+  margin-bottom:34px;
+}
+
+.hero-cta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:44px;
+}
+
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.07em;
+  color:#77839a;
+  padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.06);
+  max-width:640px;
+}
+.hero-meta > span{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.hero-meta svg{ width:14px; height:14px; color:rgba(245,158,11,.7); flex:0 0 auto; }
+.meta-sep{
+  width:1px;
+  height:12px;
+  background:rgba(255,255,255,.14);
+}
+
+/* ============================================================
+   OSCILLOSCOPE DIVIDER
+   ============================================================ */
+.scope-wrap{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1228px;
+  margin:0 auto;
+  padding:0 24px;
+  height:112px;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+#scope{
+  width:100%;
+  height:100%;
+  opacity:.9;
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1228px;
+  margin:0 auto;
+  padding:96px 24px;
+}
+
+.sec-head{
+  max-width:720px;
+  margin-bottom:44px;
+}
+
+.eyebrow{
+  display:block;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(245,158,11,.8);
+  margin-bottom:14px;
+}
+
+.sec-head h2{
+  font-size:clamp(1.65rem, 4vw, 2.5rem);
+  margin-bottom:16px;
+}
+
+.sec-sub{
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.75;
+  margin-bottom:20px;
+}
+
+.inline-link{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.07em;
+  color:#8ea0b8;
+  padding:9px 15px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:rgba(14,18,26,.55);
+  transition:color .25s ease, border-color .25s ease, box-shadow .3s ease, transform .22s ease;
+}
+.inline-link svg{ width:15px; height:15px; }
+.inline-link:hover{
+  color:#fbbf24;
+  border-color:rgba(245,158,11,.42);
+  box-shadow:0 0 26px -9px rgba(245,158,11,.7);
+  transform:translateY(-2px);
+}
+
+/* ============================================================
+   GRID + CARDS
+   ============================================================ */
+.grid{
+  display:grid;
+  gap:22px;
+}
+.grid-3{ grid-template-columns:repeat(3, 1fr); }
+
+.card{
+  position:relative;
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:26px;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  transition:border-color .35s ease, transform .35s ease, box-shadow .35s ease;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.card::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(420px 220px at 50% -10%, rgba(245,158,11,.10), transparent 70%);
+  opacity:0;
+  transition:opacity .4s ease;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(245,158,11,.35);
+  box-shadow:
+    0 0 0 1px rgba(245,158,11,.10),
+    0 22px 54px -24px rgba(245,158,11,.42),
+    0 0 40px -20px rgba(6,182,212,.35);
+}
+.card:hover::after{ opacity:1; }
+
+.card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.card-index{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.16em;
+  color:#5d6879;
+}
+
+.badge{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:5px 10px;
+  border-radius:6px;
+  border:1px solid transparent;
+  white-space:nowrap;
+}
+.badge--progress{
+  color:#fbbf24;
+  border-color:rgba(245,158,11,.36);
+  background:rgba(245,158,11,.09);
+  box-shadow:0 0 18px -8px rgba(245,158,11,.75);
+}
+.badge--upcoming{
+  color:#7dd3fc;
+  border-color:rgba(6,182,212,.3);
+  background:rgba(6,182,212,.07);
+}
+
+.card h3{
+  font-size:1.16rem;
+  letter-spacing:-0.015em;
+  margin-bottom:12px;
+}
+
+.card p{
+  color:var(--muted);
+  font-size:14.2px;
+  line-height:1.72;
+  margin-bottom:20px;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:22px;
+}
+
+.tag{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.05em;
+  color:#93a0b5;
+  padding:5px 9px;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.028);
+  transition:border-color .25s ease, color .25s ease;
+}
+.card:hover .tag{
+  border-color:rgba(255,255,255,.12);
+  color:#a7b4c8;
+}
+
+.card-foot{ margin-top:auto; }
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+.skill-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.skill-ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px; height:38px;
+  border-radius:11px;
+  border:1px solid rgba(245,158,11,.24);
+  background:rgba(245,158,11,.07);
+  color:var(--copper);
+  flex:0 0 auto;
+  transition:border-color .3s ease, box-shadow .3s ease;
+}
+.skill-ico svg{ width:18px; height:18px; }
+.card:hover .skill-ico{
+  border-color:rgba(245,158,11,.5);
+  box-shadow:0 0 22px -7px rgba(245,158,11,.8);
+}
+
+.skill-head h3{ font-size:1.02rem; letter-spacing:-0.01em; }
+
+.skill-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+.skill-list li{
+  position:relative;
+  padding-left:19px;
+  font-size:13.8px;
+  line-height:1.6;
+  color:#9aa5b8;
+}
+.skill-list li::before{
+  content:'';
+  position:absolute;
+  left:0; top:8px;
+  width:6px; height:6px;
+  border-radius:2px;
+  background:linear-gradient(135deg, var(--copper), var(--copper-2));
+  box-shadow:0 0 9px rgba(245,158,11,.75);
+}
+
+/* ============================================================
+   EDUCATION TIMELINE
+   ============================================================ */
+.timeline{
+  position:relative;
+  padding-left:30px;
+  border-left:1px solid rgba(255,255,255,.09);
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+.timeline-item{
+  position:relative;
+}
+.timeline-item::before{
+  content:'';
+  position:absolute;
+  left:-36px;
+  top:30px;
+  width:11px; height:11px;
+  border-radius:50%;
+  background:var(--bg);
+  border:2px solid var(--copper);
+  box-shadow:0 0 14px rgba(245,158,11,.7);
+}
+
+.timeline-item .card{ padding:24px 26px; }
+
+.edu-inst{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.05em;
+  color:var(--cyan);
+  margin-bottom:10px;
+}
+.edu-detail{
+  color:var(--muted);
+  font-size:13.8px;
+  line-height:1.72;
+  margin:0;
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+  gap:18px;
+}
+
+.contact-card{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:22px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:var(--card-bg);
+  transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.contact-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(6,182,212,.4);
+  box-shadow:0 18px 46px -22px rgba(6,182,212,.6), 0 0 0 1px rgba(6,182,212,.08);
+}
+.contact-card.is-static{ cursor:default; }
+.contact-card.is-static:hover{ transform:none; border-color:var(--border); box-shadow:none; }
+
+.contact-ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px; height:36px;
+  border-radius:10px;
+  border:1px solid rgba(6,182,212,.22);
+  background:rgba(6,182,212,.07);
+  color:var(--cyan);
+  flex:0 0 auto;
+  transition:border-color .3s ease, box-shadow .3s ease, color .3s ease;
+}
+.contact-ico svg{ width:17px; height:17px; }
+.contact-card:hover .contact-ico{
+  border-color:rgba(6,182,212,.55);
+  box-shadow:0 0 22px -7px rgba(6,182,212,.85);
+}
+
+.contact-body{ min-width:0; }
+.contact-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:#6d788c;
+  margin-bottom:6px;
+}
+.contact-value{
+  font-size:13.8px;
+  color:#d5dded;
+  word-break:break-word;
+  line-height:1.5;
+}
+.contact-card:hover .contact-value{ color:#67e8f9; }
+.contact-card.is-static:hover .contact-value{ color:#d5dded; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{
+  position:relative;
+  z-index:2;
+  border-top:1px solid var(--border);
+  padding:34px 24px 44px;
+  text-align:center;
+}
+.footer p{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  color:#5d6879;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px){
+  .grid-3{ grid-template-columns:repeat(2, 1fr); }
+}
+
+@media (max-width: 900px){
+  .hero-grid{ grid-template-columns:1fr; gap:34px; }
+  .hero-portrait{
+    order:-1;               /* portrait sits above the text on phones */
+    justify-self:center;
+    max-width:210px;
+    margin-top:6px;
+  }
+}
+
+@media (max-width: 860px){
+  .nav-links{
+    position:absolute;
+    top:100%; left:0; right:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:2px;
+    padding:10px 18px 18px;
+    background:rgba(9,12,18,.97);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    backdrop-filter:blur(20px) saturate(150%);
+    border-bottom:1px solid var(--border);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-10px);
+    pointer-events:none;
+    transition:opacity .28s ease, transform .28s ease, visibility .28s ease;
+  }
+  .nav-links.open{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+    pointer-events:auto;
+  }
+  .nav-links a{
+    padding:14px 12px;
+    font-size:12.5px;
+    border-radius:8px;
+  }
+  .nav-toggle{ display:inline-flex; }
+}
+
+@media (max-width: 820px){
+  .grid-3{ grid-template-columns:1fr; }
+  .section{ padding:76px 20px; }
+  .hero{ padding:calc(var(--nav-h) + 48px) 20px 84px; }
+  .scope-wrap{ height:94px; padding:0 20px; }
+  .timeline{ padding-left:24px; }
+  .timeline-item::before{ left:-30px; }
+}
+
+@media (max-width: 640px){
+  .nav-inner{ padding:0 18px; gap:12px; }
+  .brand{ font-size:11.5px; letter-spacing:.1em; }
+  .nav-github span{ display:none; }
+  .nav-github{ padding:9px 11px; }
+  .hero h1{ font-size:clamp(2.1rem, 10vw, 3rem); }
+  .hero-cta{ flex-direction:column; align-items:stretch; }
+  .hero-cta .btn{ width:100%; }
+  .hero-meta{ gap:10px; font-size:10.5px; }
+  .meta-sep{ display:none; }
+  .hero-meta > span{ width:100%; }
+  .card{ padding:22px; }
+  .timeline{ padding-left:20px; }
+  .timeline-item::before{ left:-26px; top:26px; }
+  .footer p{ font-size:10px; letter-spacing:.06em; line-height:1.9; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-layer" aria-hidden="true"></div>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="Niranjan — home">NIRANJAN<span>//</span>EEE</a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn nav-github" href="https://github.com/ninjxx/power-electronics-portfolio" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+        <i data-lucide="github"></i><span>GitHub</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span class="ic ic-menu"><i data-lucide="menu"></i></span>
+        <span class="ic ic-x"><i data-lucide="x"></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="home">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-fade" aria-hidden="true"></div>
+
+    <div class="hero-inner hero-grid">
+
+      <div class="hero-copy">
+        <div class="pill" data-reveal>
+          <span class="dot" aria-hidden="true"></span>
+          B.TECH EEE FINAL YEAR · 2027
+        </div>
+
+        <h1 data-reveal="0.06">Niranjan Sabarinath</h1>
+
+        <p class="hero-sub" data-reveal="0.12">Power Electronics &amp; EV Systems Engineer</p>
+
+        <p class="hero-intro" data-reveal="0.18">
+          Building closed-loop DC-DC converters, motor drive controls, and embedded hardware prototypes.
+          Focused on practical converter intuition, MATLAB/Simulink modeling, and real-world reliability.
+        </p>
+
+        <div class="hero-cta" data-reveal="0.24">
+          <a class="btn btn-primary" href="#projects">
+            Explore Portfolio
+            <i data-lucide="arrow-down"></i>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/ninjxx/power-electronics-portfolio" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="github"></i>
+            Master GitHub Repo
+          </a>
+        </div>
+
+        <div class="hero-meta" data-reveal="0.3">
+          <span><i data-lucide="graduation-cap"></i>NSS College of Engineering, Palakkad</span>
+          <span class="meta-sep" aria-hidden="true"></span>
+          <span><i data-lucide="map-pin"></i>Palakkad, Kerala, India</span>
+        </div>
+      </div>
+
+      <div class="hero-portrait" data-reveal="0.16">
+        <div class="portrait-frame">
+          <img
+            src="assets/niranjan_png.png"
+            alt="Portrait of Niranjan Sabarinath, Power Electronics and EV Systems Engineer"
+            loading="eager"
+            decoding="async"
+            onerror="this.closest('.hero-portrait').classList.add('no-photo')"
+          />
+          <span class="portrait-monogram" aria-hidden="true">NS</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================== OSCILLOSCOPE DIVIDER ====================== -->
+  <div class="scope-wrap" aria-hidden="true">
+    <canvas id="scope"></canvas>
+  </div>
+
+  <!-- ============================ PROJECTS ============================ -->
+  <section class="section" id="projects">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">// 01 — Selected Work</span>
+      <h2>Engineering Projects &amp; Roadmap</h2>
+      <p class="sec-sub">
+        Simulation-first converter work, motor drive control, and embedded protection hardware.
+        Status labels reflect reality — nothing here is claimed as verified hardware until it is.
+      </p>
+      <a class="inline-link" href="https://github.com/ninjxx/power-electronics-portfolio" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="github"></i>
+        Master index repository
+      </a>
+    </div>
+
+    <div class="grid grid-3">
+
+      <!-- Card 1 -->
+      <article class="card" data-reveal>
+        <div class="card-top">
+          <span class="badge badge--progress">In Progress</span>
+          <span class="card-index">P-01</span>
+        </div>
+
+        <h3>48V-to-12V Synchronous Buck Converter</h3>
+
+        <p>
+          Closed-loop 48V-to-12V synchronous buck converter simulation comparing open-loop load-step droop
+          against PI-compensated closed-loop regulation, with inductor/capacitor sizing and planned 2-layer
+          KiCad layout.
+        </p>
+
+        <div class="tags">
+          <span class="tag">MATLAB/Simulink</span>
+          <span class="tag">PI Control</span>
+          <span class="tag">DC-DC Converter</span>
+          <span class="tag">KiCad</span>
+        </div>
+
+        <div class="card-foot">
+          <a class="btn btn-card" href="https://github.com/ninjxx/48v-12v-sync-buck-converter" target="_blank" rel="noopener noreferrer">
+            View Repository
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" data-reveal>
+        <div class="card-top">
+          <span class="badge badge--upcoming">Upcoming</span>
+          <span class="card-index">P-02</span>
+        </div>
+
+        <h3>BLDC Motor Speed Control</h3>
+
+        <p>
+          Closed-loop BLDC/PMSM speed regulation under load disturbance modeled in MATLAB/Simulink,
+          focusing on torque/speed response and phase current behavior.
+        </p>
+
+        <div class="tags">
+          <span class="tag">MATLAB/Simulink</span>
+          <span class="tag">Motor Drives</span>
+          <span class="tag">PI Tuning</span>
+          <span class="tag">EV Powertrain</span>
+        </div>
+
+        <div class="card-foot">
+          <span class="btn btn-card is-disabled" aria-disabled="true">Coming Soon</span>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" data-reveal>
+        <div class="card-top">
+          <span class="badge badge--upcoming">Upcoming</span>
+          <span class="card-index">P-03</span>
+        </div>
+
+        <h3>Smart BMS &amp; Charger Guard Prototype</h3>
+
+        <p>
+          Compact battery monitoring and charger protection hardware prototype featuring voltage/current
+          sensing, overvoltage/overcurrent relay cutoff, and real-time logging.
+        </p>
+
+        <div class="tags">
+          <span class="tag">ESP32 / STM32</span>
+          <span class="tag">Embedded C</span>
+          <span class="tag">KiCad</span>
+          <span class="tag">Hardware</span>
+        </div>
+
+        <div class="card-foot">
+          <span class="btn btn-card is-disabled" aria-disabled="true">Coming Soon</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================ SKILLS ============================ -->
+  <section class="section" id="skills">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">// 02 — Technical Focus</span>
+      <h2>Technical Focus &amp; Skills</h2>
+      <p class="sec-sub">
+        The working stack behind the projects — converter theory, simulation tooling, and embedded
+        implementation, kept deliberately narrow and deep.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+
+      <article class="card" data-reveal>
+        <div class="skill-head">
+          <span class="skill-ico"><i data-lucide="zap"></i></span>
+          <h3>Power Electronics &amp; Control</h3>
+        </div>
+        <ul class="skill-list">
+          <li>DC-DC Converters (Buck / Boost)</li>
+          <li>PI / Type-II Compensation</li>
+          <li>Load-Step Transient Analysis</li>
+          <li>Motor Drives (BLDC / PMSM)</li>
+          <li>Converter Losses &amp; Thermal Basics</li>
+        </ul>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="skill-head">
+          <span class="skill-ico"><i data-lucide="circuit-board"></i></span>
+          <h3>Simulation &amp; Design Tools</h3>
+        </div>
+        <ul class="skill-list">
+          <li>MATLAB &amp; Simulink</li>
+          <li>KiCad (PCB Layout – planned)</li>
+          <li>ETAP</li>
+          <li>Circuit Analysis</li>
+          <li>Bode Plot Stability Checks</li>
+        </ul>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="skill-head">
+          <span class="skill-ico"><i data-lucide="terminal"></i></span>
+          <h3>Embedded &amp; Engineering Workflow</h3>
+        </div>
+        <ul class="skill-list">
+          <li>Embedded C (ESP32 / STM32)</li>
+          <li>PWM &amp; ADC Sensing</li>
+          <li>Git &amp; GitHub</li>
+          <li>Technical Documentation</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================ EDUCATION ============================ -->
+  <section class="section" id="education">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">// 03 — Background</span>
+      <h2>Education &amp; Certifications</h2>
+      <p class="sec-sub">
+        Formal coursework and structured self-study feeding directly into the converter and drive work above.
+      </p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item" data-reveal>
+        <article class="card">
+          <h3>B.Tech in Electrical &amp; Electronics Engineering</h3>
+          <p class="edu-inst">NSS College of Engineering, Palakkad</p>
+          <p class="edu-detail">
+            APJ Abdul Kalam Technological University (KTU 2019 Scheme) · Final Year (Expected 2027)
+          </p>
+        </article>
+      </div>
+
+      <div class="timeline-item" data-reveal>
+        <article class="card">
+          <div class="card-top">
+            <h3 style="margin:0;">Design Of Power Electronic Converters</h3>
+            <span class="badge badge--progress">In Progress</span>
+          </div>
+          <p class="edu-inst" style="margin-top:14px;">NPTEL · IIT Guwahati (8-Week Course)</p>
+          <p class="edu-detail">
+            Enrolled for the Jan–Mar 2027 cohort covering converter topologies, magnetics, switching losses,
+            and closed-loop control.
+          </p>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section class="section" id="contact">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">// 04 — Contact</span>
+      <h2>Let's Connect</h2>
+      <p class="sec-sub">
+        Open to Power Electronics, EV Systems, Hardware Testing, and Graduate Engineer Trainee opportunities in 2027.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <a class="contact-card" href="https://www.linkedin.com/in/niranjan-sabarinath/" target="_blank" rel="noopener noreferrer">
+        <span class="contact-ico"><i data-lucide="linkedin"></i></span>
+        <span class="contact-body">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">niranjan-sabarinath</span>
+        </span>
+      </a>
+
+      <a class="contact-card" href="https://github.com/ninjxx" target="_blank" rel="noopener noreferrer">
+        <span class="contact-ico"><i data-lucide="github"></i></span>
+        <span class="contact-body">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">github.com/ninjxx</span>
+        </span>
+      </a>
+
+      <a class="contact-card" href="mailto:niranjansabarinath@gmail.com">
+        <span class="contact-ico"><i data-lucide="mail"></i></span>
+        <span class="contact-body">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">niranjansabarinath@gmail.com</span>
+        </span>
+      </a>
+
+      <div class="contact-card is-static">
+        <span class="contact-ico"><i data-lucide="map-pin"></i></span>
+        <span class="contact-body">
+          <span class="contact-label">Location</span>
+          <span class="contact-value">Palakkad, Kerala, India</span>
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <p>© 2026 Niranjan Sabarinath · Built for Power Electronics &amp; EV Engineering</p>
+</footer>
+
+<!-- ============================ LIBRARIES ============================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<!-- ============================ APP ============================ -->
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var REDUCED = root.classList.contains('reduced');
+
+  /* ------------------------------------------------------------
+     0. ICONS
+     ------------------------------------------------------------ */
+  function renderIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      try { window.lucide.createIcons(); } catch (e) { /* no-op */ }
+    }
+  }
+  renderIcons();
+
+  /* ------------------------------------------------------------
+     1. MOBILE NAV
+     ------------------------------------------------------------ */
+  (function initNav() {
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    if (!toggle || !links) return;
+
+    function close() {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+      var isOpen = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    links.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== links) {
+        if (t.tagName === 'A') { close(); return; }
+        t = t.parentNode;
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 860) close();
+    });
+  })();
+
+  /* ------------------------------------------------------------
+     2. SCROLL REVEALS (GSAP + ScrollTrigger)
+     ------------------------------------------------------------ */
+  (function initReveals() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+
+    if (REDUCED || !window.gsap || !window.ScrollTrigger) {
+      els.forEach(function (el) {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    els.forEach(function (el) {
+      var d = parseFloat(el.getAttribute('data-reveal')) || 0;
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          delay: d,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true
+          }
+        }
+      );
+    });
+
+    // Recalculate after webfonts settle to avoid trigger offsets drifting.
+    window.addEventListener('load', function () {
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      });
+    }
+  })();
+
+  /* ------------------------------------------------------------
+     3. HERO 3D — TOROIDAL INDUCTOR COIL
+     ------------------------------------------------------------ */
+  (function initHero3D() {
+    var canvas = document.getElementById('hero-canvas');
+    if (!canvas || !window.THREE) return;
+
+    var THREE = window.THREE;
+    var renderer;
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+    } catch (e) {
+      canvas.style.display = 'none';
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
+    camera.position.set(0, 0, 9.6);
+
+    var group = new THREE.Group();
+    group.rotation.x = 0.62;
+    scene.add(group);
+
+    /* --- Metallic core torus --- */
+    var coreGeo = new THREE.TorusGeometry(2.15, 0.6, 24, 96);
+    var coreMat = new THREE.MeshStandardMaterial({
+      color: 0x151b26,
+      metalness: 1.0,
+      roughness: 0.42
+    });
+    group.add(new THREE.Mesh(coreGeo, coreMat));
+
+    /* --- Copper wireframe coil overlay --- */
+    var wireGeo = new THREE.TorusGeometry(2.15, 0.625, 10, 46);
+    var wireMat = new THREE.MeshBasicMaterial({
+      color: 0xf59e0b,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.24
+    });
+    group.add(new THREE.Mesh(wireGeo, wireMat));
+
+    /* --- Inner cyan flux rings --- */
+    var ringMat = new THREE.MeshBasicMaterial({
+      color: 0x06b6d4,
+      transparent: true,
+      opacity: 0.55
+    });
+    var ring1 = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.017, 6, 84), ringMat);
+    group.add(ring1);
+
+    var ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.28, 0.011, 6, 84),
+      new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.3 })
+    );
+    ring2.rotation.x = Math.PI / 2.6;
+    group.add(ring2);
+
+    /* --- Orbiting trace nodes --- */
+    var nodeGeo = new THREE.SphereGeometry(0.05, 8, 8);
+    var nodeGroup = new THREE.Group();
+    var NODE_COUNT = 14;
+    for (var i = 0; i < NODE_COUNT; i++) {
+      var a = (i / NODE_COUNT) * Math.PI * 2;
+      var r = 3.2;
+      var mat = new THREE.MeshBasicMaterial({
+        color: i % 3 === 0 ? 0xf59e0b : 0x06b6d4,
+        transparent: true,
+        opacity: 0.9
+      });
+      var node = new THREE.Mesh(nodeGeo, mat);
+      node.position.set(Math.cos(a) * r, Math.sin(a) * r, Math.sin(a * 2) * 0.4);
+      nodeGroup.add(node);
+    }
+    group.add(nodeGroup);
+
+    /* --- Thin orbit guide ring --- */
+    var orbit = new THREE.Mesh(
+      new THREE.TorusGeometry(3.2, 0.004, 5, 110),
+      new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.18 })
+    );
+    group.add(orbit);
+
+    /* --- Lighting --- */
+    scene.add(new THREE.AmbientLight(0x33405a, 0.95));
+
+    var keyLight = new THREE.DirectionalLight(0xdfe8ff, 0.95);
+    keyLight.position.set(-6, 7, 8);
+    scene.add(keyLight);
+
+    var copperLight = new THREE.PointLight(0xf59e0b, 2.1, 0, 2);
+    copperLight.position.set(5, 3, 5);
+    scene.add(copperLight);
+
+    var cyanLight = new THREE.PointLight(0x06b6d4, 1.5, 0, 2);
+    cyanLight.position.set(-5, -3.5, 4);
+    scene.add(cyanLight);
+
+    /* --- Sizing --- */
+    function resize() {
+      var w = canvas.clientWidth || window.innerWidth;
+      var h = canvas.clientHeight || window.innerHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+
+    /* --- Pointer parallax (desktop / fine pointers only) --- */
+    var hasFinePointer = true;
+    try {
+      hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    } catch (e) {}
+
+    var mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+
+    if (hasFinePointer && !REDUCED) {
+      window.addEventListener('pointermove', function (e) {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+      }, { passive: true });
+    }
+
+    /* --- Render loop with visibility gating --- */
+    var spin = 0;
+    var running = true;
+    var rafId = null;
+
+    function frame() {
+      rafId = null;
+      if (!running) return;
+
+      spin += 0.0016;
+
+      curX += (mouseX - curX) * 0.045;
+      curY += (mouseY - curY) * 0.045;
+
+      group.rotation.y = spin + curX * 0.5;
+      group.rotation.x = 0.62 + curY * 0.26;
+
+      nodeGroup.rotation.z = -spin * 0.55;
+      ring1.rotation.z = spin * 1.6;
+      ring2.rotation.z = -spin * 0.9;
+
+      camera.position.x = curX * 0.42;
+      camera.position.y = -curY * 0.32;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (rafId === null) {
+        running = true;
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    function stop() {
+      running = false;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    // Reduced motion: single static frame, no loop.
+    if (REDUCED) {
+      renderer.render(scene, camera);
+    } else {
+      start();
+    }
+
+    // Pause when hero scrolls out of view.
+    if ('IntersectionObserver' in window && !REDUCED) {
+      var hero = document.querySelector('.hero');
+      if (hero) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) start();
+            else stop();
+          });
+        }, { threshold: 0.01 }).observe(hero);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stop();
+        else start();
+      });
+    }
+
+    // Resize handling
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        resize();
+        if (REDUCED) renderer.render(scene, camera);
+      }, 120);
+    });
+
+    window.addEventListener('orientationchange', function () {
+      setTimeout(function () {
+        resize();
+        if (REDUCED) renderer.render(scene, camera);
+      }, 240);
+    });
+  })();
+
+  /* ------------------------------------------------------------
+     4. LIVE OSCILLOSCOPE DIVIDER
+        PWM switching-node trace + inductor ripple current
+     ------------------------------------------------------------ */
+  (function initScope() {
+    var canvas = document.getElementById('scope');
+    if (!canvas) return;
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var W = 0, H = 0, DPR = 1;
+
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth || 600;
+      H = canvas.clientHeight || 100;
+      canvas.width = Math.max(1, Math.floor(W * DPR));
+      canvas.height = Math.max(1, Math.floor(H * DPR));
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+
+    // Trapezoidal PWM with finite edge slope.
+    function trap(f, duty, edge) {
+      if (f < edge) return f / edge;
+      if (f < duty) return 1;
+      if (f < duty + edge) return 1 - (f - duty) / edge;
+      if (f < 1 - edge) return 0;
+      return (f - (1 - edge)) / edge;
+    }
+
+    function draw(time) {
+      ctx.clearRect(0, 0, W, H);
+
+      var mid = H / 2;
+      var cycles = Math.max(2.6, W / 250);
+      var t = time * 0.00019;
+
+      /* --- Baseline grid --- */
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+      ctx.lineWidth = 1;
+
+      ctx.beginPath();
+      ctx.moveTo(0, mid);
+      ctx.lineTo(W, mid);
+      ctx.stroke();
+
+      var step = 46;
+      ctx.beginPath();
+      for (var gx = step / 2; gx < W; gx += step) {
+        ctx.moveTo(gx, mid - 4);
+        ctx.lineTo(gx, mid + 4);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      /* --- Channel 1: PWM switching node (cyan) --- */
+      var cy1 = mid - H * 0.16;
+      var A1 = H * 0.13;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.lineWidth = 1.6;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(6,182,212,0.72)';
+      ctx.shadowColor = 'rgba(6,182,212,0.55)';
+      ctx.shadowBlur = 9;
+
+      for (var x = 0; x <= W; x += 2) {
+        var u = (x / W) * cycles - t * 8;
+        var f = u - Math.floor(u);
+        var v = trap(f, 0.44, 0.05);
+        var y = cy1 + (0.5 - v) * A1 * 2;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      /* --- Channel 2: inductor ripple current (amber) --- */
+      var cy2 = mid + H * 0.16;
+      var A2 = H * 0.11;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.lineWidth = 1.4;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(245,158,11,0.62)';
+      ctx.shadowColor = 'rgba(245,158,11,0.5)';
+      ctx.shadowBlur = 8;
+
+      for (var x2 = 0; x2 <= W; x2 += 2) {
+        var u2 = (x2 / W) * cycles - t * 8;
+        var f2 = u2 - Math.floor(u2);
+        var tri = 1 - Math.abs(2 * f2 - 1); // 0 -> 1 -> 0
+        var y2 = cy2 + (0.5 - tri) * A2 * 2;
+        if (x2 === 0) ctx.moveTo(x2, y2);
+        else ctx.lineTo(x2, y2);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      /* --- Sweep marker --- */
+      var sweepX = ((time * 0.07) % (W + 40)) - 20;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(6,182,212,0.16)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(sweepX, 2);
+      ctx.lineTo(sweepX, H - 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    resize();
+    draw(0);
+
+    if (REDUCED) {
+      window.addEventListener('resize', function () {
+        resize();
+        draw(0);
+      });
+      return;
+    }
+
+    var rafId = null;
+    var visible = true;
+
+    function loop(time) {
+      rafId = null;
+      if (!visible) return;
+      draw(time);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function start() {
+      if (rafId === null) {
+        visible = true;
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    function stop() {
+      visible = false;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    start();
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) start();
+          else stop();
+        });
+      }, { threshold: 0.01 }).observe(canvas);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        resize();
+        draw(performance.now());
+      }, 120);
+    });
+  })();
+
+  /* ------------------------------------------------------------
+     5. SAFETY NET — if GSAP failed to load, force content visible
+     ------------------------------------------------------------ */
+  window.addEventListener('load', function () {
+    if (!window.gsap || !window.ScrollTrigger) {
+      document.querySelectorAll('[data-reveal]').forEach(function (el) {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    }
+    renderIcons();
+  });
+
+})();
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Niranjan Sabarinath — Power Electronics &amp; EV Systems Engineer</title>
+<meta name="description" content="Portfolio of Niranjan Sabarinath — Power Electronics and EV Systems Engineer. Closed-loop DC-DC converters, motor drive control, and embedded hardware prototypes." />
+<meta name="theme-color" content="#07090d" />
+<meta property="og:title" content="Niranjan Sabarinath — Power Electronics &amp; EV Systems Engineer" />
+<meta property="og:description" content="Closed-loop DC-DC converters, motor drive control, and embedded hardware prototypes." />
+<meta property="og:type" content="website" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307090d'/%3E%3Cpath d='M9 23V9l14 14V9' fill='none' stroke='%23f59e0b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('reduced');
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:#07090d;
+  --bg-2:#0e121a;
+  --copper:#f59e0b;
+  --copper-2:#d97706;
+  --cyan:#06b6d4;
+  --text:#e8ecf3;
+  --muted:#8b95a7;
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.14);
+  --card-bg:linear-gradient(158deg, rgba(19,24,33,.92) 0%, rgba(11,14,20,.86) 100%);
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --head:'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius:16px;
+  --nav-h:68px;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--nav-h) + 20px);
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.68;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--head);
+  font-weight:600;
+  letter-spacing:-0.022em;
+  line-height:1.14;
+  margin:0;
+}
+
+p{ margin:0; }
+a{ color:inherit; text-decoration:none; }
+canvas{ display:block; }
+
+::selection{
+  background:rgba(245,158,11,.28);
+  color:#fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:#07090d; }
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg, rgba(245,158,11,.5), rgba(217,119,6,.35));
+  border-radius:99px;
+  border:2px solid #07090d;
+}
+::-webkit-scrollbar-thumb:hover{ background:rgba(245,158,11,.7); }
+
+/* ============================================================
+   BACKGROUND LAYERS (PCB traces + ambient glow)
+   ============================================================ */
+.bg-layer{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.bg-layer::before{
+  content:'';
+  position:absolute;
+  inset:-4px;
+  background-image:
+    linear-gradient(to right, rgba(245,158,11,.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245,158,11,.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(6,182,212,.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6,182,212,.028) 1px, transparent 1px);
+  background-size:96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 110% 85% at 50% 0%, #000 15%, transparent 88%);
+  mask-image:radial-gradient(ellipse 110% 85% at 50% 0%, #000 15%, transparent 88%);
+}
+
+.bg-layer::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(760px 540px at 12% -8%, rgba(245,158,11,.10), transparent 70%),
+    radial-gradient(680px 500px at 88% 6%, rgba(6,182,212,.075), transparent 72%),
+    radial-gradient(1000px 760px at 50% 105%, rgba(217,119,6,.055), transparent 72%);
+}
+
+/* ============================================================
+   REVEAL PRIMITIVES
+   ============================================================ */
+.js [data-reveal]{ opacity:0; transform:translateY(24px); }
+.js.reduced [data-reveal]{ opacity:1; transform:none; }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:60;
+  background:rgba(7,9,13,.72);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-inner{
+  max-width:1228px;
+  margin:0 auto;
+  padding:0 24px;
+  height:var(--nav-h);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand{
+  font-family:var(--mono);
+  font-weight:600;
+  font-size:13px;
+  letter-spacing:.13em;
+  color:var(--text);
+  white-space:nowrap;
+  transition:color .25s ease;
+}
+.brand span{ color:var(--copper); }
+.brand:hover{ color:var(--copper); }
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+
+.nav-links a{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#9aa5b8;
+  padding:9px 13px;
+  border-radius:9px;
+  transition:color .25s ease, background .25s ease;
+  position:relative;
+}
+.nav-links a:hover{
+  color:var(--copper);
+  background:rgba(245,158,11,.07);
+}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.nav-toggle{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:40px; height:40px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:rgba(14,18,26,.7);
+  color:#c7d0de;
+  cursor:pointer;
+  transition:border-color .25s ease, color .25s ease;
+}
+.nav-toggle:hover{ border-color:rgba(245,158,11,.4); color:var(--copper); }
+.nav-toggle .ic{ display:inline-flex; align-items:center; }
+.nav-toggle .ic svg{ width:18px; height:18px; }
+.nav-toggle .ic-x{ display:none; }
+.nav-toggle[aria-expanded="true"] .ic-menu{ display:none; }
+.nav-toggle[aria-expanded="true"] .ic-x{ display:inline-flex; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.055em;
+  border-radius:11px;
+  padding:11px 18px;
+  white-space:nowrap;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:transform .22s ease, background .25s ease, border-color .25s ease,
+             color .25s ease, box-shadow .3s ease;
+}
+.btn svg{ width:15px; height:15px; flex:0 0 auto; }
+
+.btn-primary{
+  background:linear-gradient(135deg, var(--copper) 0%, var(--copper-2) 100%);
+  color:#0a0d12;
+  font-weight:600;
+  box-shadow:0 12px 32px -14px rgba(245,158,11,.85);
+}
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 18px 40px -14px rgba(245,158,11,.95);
+}
+
+.btn-ghost{
+  border-color:var(--border);
+  background:rgba(14,18,26,.6);
+  color:#c7d0de;
+}
+.btn-ghost:hover{
+  transform:translateY(-2px);
+  border-color:rgba(6,182,212,.45);
+  color:#67e8f9;
+  box-shadow:0 0 26px -8px rgba(6,182,212,.65);
+}
+
+.nav-github{
+  border-color:rgba(245,158,11,.28);
+  background:rgba(245,158,11,.08);
+  color:#fbbf24;
+  padding:9px 15px;
+}
+.nav-github:hover{
+  background:rgba(245,158,11,.16);
+  border-color:rgba(245,158,11,.5);
+  box-shadow:0 0 24px -7px rgba(245,158,11,.55);
+  transform:translateY(-1px);
+}
+
+.btn-card{
+  border-color:var(--border-strong);
+  background:rgba(255,255,255,.025);
+  color:#d5dded;
+  font-size:11.5px;
+  padding:10px 16px;
+  width:100%;
+}
+.btn-card:hover{
+  border-color:rgba(245,158,11,.45);
+  color:#fbbf24;
+  background:rgba(245,158,11,.07);
+  box-shadow:0 0 24px -8px rgba(245,158,11,.55);
+  transform:translateY(-2px);
+}
+.btn-card.is-disabled{
+  color:#5f6a7d;
+  border-color:rgba(255,255,255,.07);
+  background:rgba(255,255,255,.012);
+  cursor:not-allowed;
+  pointer-events:none;
+  transform:none;
+  box-shadow:none;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding:calc(var(--nav-h) + 64px) 24px 96px;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+#hero-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  opacity:.92;
+}
+
+.hero-fade{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:200px;
+  background:linear-gradient(to bottom, rgba(7,9,13,0) 0%, #07090d 88%);
+  pointer-events:none;
+  z-index:1;
+}
+
+.hero-inner{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+}
+
 .pill{
   display:inline-flex;
   align-items:center;
