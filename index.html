@@ -149,12 +149,12 @@ canvas{ display:block; }
   position:absolute;
   inset:0;
   background:
-    radial-gradient(760px 540px at 12% -8%, rgba(245,158,11,.09), transparent 70%),
-    radial-gradient(680px 500px at 88% 6%, rgba(6,182,212,.065), transparent 72%),
-    radial-gradient(1000px 760px at 50% 105%, rgba(217,119,6,.05), transparent 72%);
+    radial-gradient(760px 540px at 12% -8%, rgba(245,158,11,.08), transparent 70%),
+    radial-gradient(680px 500px at 88% 6%, rgba(6,182,212,.06), transparent 72%),
+    radial-gradient(1000px 760px at 50% 105%, rgba(217,119,6,.045), transparent 72%);
 }
 
-/* Scroll-controlled background 3D layer */
+/* Scroll-synced background 3D layer */
 #bg-scroll-canvas{
   position:fixed;
   inset:0;
@@ -162,7 +162,7 @@ canvas{ display:block; }
   height:100%;
   z-index:1;
   pointer-events:none;
-  opacity:.62;
+  opacity:.56;
 }
 
 /* ============================================================
@@ -349,15 +349,16 @@ canvas{ display:block; }
   isolation:isolate;
 }
 
+/* 3D layer confined to the right-hand side so it never distracts the copy */
 #hero-canvas{
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
   z-index:0;
-  opacity:.94;
-  -webkit-mask-image:radial-gradient(ellipse 92% 88% at 62% 48%, #000 40%, transparent 94%);
-  mask-image:radial-gradient(ellipse 92% 88% at 62% 48%, #000 40%, transparent 94%);
+  opacity:.86;
+  -webkit-mask-image:radial-gradient(ellipse 52% 64% at 76% 48%, #000 28%, transparent 82%);
+  mask-image:radial-gradient(ellipse 52% 64% at 76% 48%, #000 28%, transparent 82%);
 }
 
 .hero-fade{
@@ -387,11 +388,21 @@ canvas{ display:block; }
 .hero-copy{
   min-width:0;
   position:relative;
-  z-index:3;
+  z-index:4;
   text-align:left;
+  padding: 24px 28px 24px 0;
 }
 
-/* Invisible but present copyright watermark (survives copy/paste) */
+/* Soft left-side readability scrim behind name / description / meta */
+.hero-copy::before{
+  content:'';
+  position:absolute;
+  inset:-40px -80px -40px -60px;
+  z-index:-1;
+  background:radial-gradient(ellipse 76% 78% at 34% 50%, rgba(7,9,13,.92) 0%, rgba(7,9,13,.68) 46%, rgba(7,9,13,0) 78%);
+  pointer-events:none;
+}
+
 .owner-mark{
   position:absolute;
   width:1px;
@@ -413,8 +424,8 @@ canvas{ display:block; }
   border-radius:18px;
   padding:10px;
   background:
-    linear-gradient(160deg, rgba(22,28,39,.94) 0%, rgba(10,13,19,.96) 100%);
-  border:1px solid rgba(245,158,11,.26);
+    linear-gradient(160deg, rgba(22,28,39,.95) 0%, rgba(10,13,19,.97) 100%);
+  border:1px solid rgba(245,158,11,.28);
   box-shadow:
     0 24px 60px -26px rgba(0,0,0,.95),
     0 0 36px -18px rgba(245,158,11,.35),
@@ -427,7 +438,7 @@ canvas{ display:block; }
 
 .portrait-card:hover{
   transform:translateY(-3px);
-  border-color:rgba(245,158,11,.48);
+  border-color:rgba(245,158,11,.5);
   box-shadow:
     0 28px 68px -24px rgba(0,0,0,.98),
     0 0 46px -16px rgba(245,158,11,.5),
@@ -565,7 +576,7 @@ canvas{ display:block; }
   padding:8px 15px;
   border-radius:999px;
   border:1px solid var(--border);
-  background:rgba(14,18,26,.78);
+  background:rgba(14,18,26,.82);
   -webkit-backdrop-filter:blur(8px);
   backdrop-filter:blur(8px);
   margin-bottom:24px;
@@ -587,7 +598,7 @@ canvas{ display:block; }
 }
 
 .hero h1{
-  font-size:clamp(2.35rem, 6.4vw, 4.4rem);
+  font-size:clamp(2.35rem, 6.2vw, 4.3rem);
   font-weight:700;
   letter-spacing:-0.035em;
   background:linear-gradient(180deg, #ffffff 0%, #b6c0d0 100%);
@@ -600,15 +611,15 @@ canvas{ display:block; }
 .hero-sub{
   font-family:var(--head);
   font-weight:500;
-  font-size:clamp(1rem, 2.1vw, 1.34rem);
+  font-size:clamp(1rem, 2.1vw, 1.32rem);
   letter-spacing:.005em;
   color:var(--copper);
   margin-bottom:20px;
 }
 
 .hero-intro{
-  max-width:600px;
-  color:var(--muted);
+  max-width:580px;
+  color:#9aa5b8;
   font-size:clamp(.94rem, 1.5vw, 1rem);
   line-height:1.76;
   margin-bottom:30px;
@@ -629,17 +640,17 @@ canvas{ display:block; }
   font-family:var(--mono);
   font-size:11.5px;
   letter-spacing:.07em;
-  color:#77839a;
+  color:#8592a8;
   padding-top:20px;
-  border-top:1px solid rgba(255,255,255,.06);
-  max-width:600px;
+  border-top:1px solid rgba(255,255,255,.07);
+  max-width:580px;
 }
 .hero-meta > span{
   display:inline-flex;
   align-items:center;
   gap:8px;
 }
-.hero-meta svg{ width:14px; height:14px; color:rgba(245,158,11,.7); flex:0 0 auto; }
+.hero-meta svg{ width:14px; height:14px; color:rgba(245,158,11,.78); flex:0 0 auto; }
 .meta-sep{
   width:1px;
   height:12px;
@@ -760,6 +771,7 @@ canvas{ display:block; }
   gap:22px;
 }
 .grid-3{ grid-template-columns:repeat(3, 1fr); }
+.grid-4{ grid-template-columns:repeat(4, 1fr); gap:18px; }
 
 .card{
   position:relative;
@@ -774,6 +786,8 @@ canvas{ display:block; }
   flex-direction:column;
   overflow:hidden;
 }
+
+.grid-4 .card{ padding:22px; }
 
 .card::after{
   content:'';
@@ -839,6 +853,8 @@ canvas{ display:block; }
   margin-bottom:12px;
 }
 
+.grid-4 .card h3{ font-size:1.03rem; }
+
 .card p{
   color:var(--muted);
   font-size:14.2px;
@@ -893,6 +909,7 @@ canvas{ display:block; }
   flex:0 0 auto;
   transition:border-color .3s ease, box-shadow .3s ease;
 }
+.grid-4 .skill-ico{ width:34px; height:34px; }
 .skill-ico svg{ width:18px; height:18px; }
 .card:hover .skill-ico{
   border-color:rgba(245,158,11,.5);
@@ -900,6 +917,7 @@ canvas{ display:block; }
 }
 
 .skill-head h3{ font-size:1.02rem; letter-spacing:-0.01em; }
+.grid-4 .skill-head h3{ font-size:.95rem; }
 
 .skill-list{
   list-style:none;
@@ -916,6 +934,7 @@ canvas{ display:block; }
   line-height:1.6;
   color:#9aa5b8;
 }
+.grid-4 .skill-list li{ font-size:13px; }
 .skill-list li::before{
   content:'';
   position:absolute;
@@ -1037,19 +1056,34 @@ canvas{ display:block; }
 /* ============================================================
    RESPONSIVE
    ============================================================ */
+@media (max-width: 1120px){
+  .grid-4{ grid-template-columns:repeat(2, 1fr); gap:20px; }
+  .grid-4 .card{ padding:24px; }
+  .grid-4 .card h3{ font-size:1.08rem; }
+  .grid-4 .skill-head h3{ font-size:1rem; }
+  .grid-4 .skill-list li{ font-size:13.6px; }
+}
+
 @media (max-width: 1024px){
   .grid-3{ grid-template-columns:repeat(2, 1fr); }
 }
 
 @media (max-width: 900px){
   #hero-canvas{
-    opacity:.5;
-    -webkit-mask-image:radial-gradient(ellipse 95% 75% at 50% 44%, #000 20%, transparent 82%);
-    mask-image:radial-gradient(ellipse 95% 75% at 50% 44%, #000 20%, transparent 82%);
+    opacity:.38;
+    -webkit-mask-image:radial-gradient(ellipse 85% 60% at 50% 34%, #000 18%, transparent 78%);
+    mask-image:radial-gradient(ellipse 85% 60% at 50% 34%, #000 18%, transparent 78%);
   }
   .hero-grid{
     grid-template-columns:1fr;
     gap:26px;
+  }
+  .hero-copy{
+    padding: 8px 0 0 0;
+  }
+  .hero-copy::before{
+    inset:-20px -20px -20px -20px;
+    background:radial-gradient(ellipse 95% 85% at 50% 55%, rgba(7,9,13,.94) 0%, rgba(7,9,13,.75) 55%, rgba(7,9,13,0) 86%);
   }
   .portrait-card{
     order:-1;
@@ -1121,6 +1155,7 @@ canvas{ display:block; }
   .meta-sep{ display:none; }
   .hero-meta > span{ width:100%; }
   .card{ padding:22px; }
+  .grid-4{ grid-template-columns:1fr; }
   .timeline{ padding-left:20px; }
   .timeline-item::before{ left:-26px; top:26px; }
 }
@@ -1180,7 +1215,6 @@ canvas{ display:block; }
     <div class="hero-inner hero-grid">
 
       <div class="hero-copy">
-        <!-- Invisible attribution watermark: survives casual copy/paste -->
         <span class="owner-mark" aria-hidden="true">© 2026 Niranjan Sabarinath — niranjansabarinath@gmail.com</span>
 
         <div class="pill" data-reveal>
@@ -1352,12 +1386,12 @@ canvas{ display:block; }
       <span class="eyebrow">// 02 — Technical Focus</span>
       <h2>Technical Focus &amp; Skills</h2>
       <p class="sec-sub">
-        The working stack behind the projects — converter theory, simulation tooling, and embedded
-        implementation, kept deliberately narrow and deep.
+        The working stack behind the projects — converter theory, simulation tooling, embedded
+        implementation, and scripting for measurement data, kept deliberately narrow and deep.
       </p>
     </div>
 
-    <div class="grid grid-3">
+    <div class="grid grid-4">
 
       <article class="card" data-reveal>
         <div class="skill-head">
@@ -1397,6 +1431,19 @@ canvas{ display:block; }
           <li>PWM &amp; ADC Sensing</li>
           <li>Git &amp; GitHub</li>
           <li>Technical Documentation</li>
+        </ul>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="skill-head">
+          <span class="skill-ico"><i data-lucide="code-2"></i></span>
+          <h3>Software &amp; Automation</h3>
+        </div>
+        <ul class="skill-list">
+          <li>Python scripting for test &amp; simulation data</li>
+          <li>NumPy / Matplotlib post-processing</li>
+          <li>Log parsing &amp; report generation</li>
+          <li>Basic automation for measurement workflows</li>
         </ul>
       </article>
 
@@ -1607,8 +1654,9 @@ canvas{ display:block; }
   })();
 
   /* ------------------------------------------------------------
-     3. HERO 3D — PROCEDURAL 48V→12V BUCK CONVERTER POWER STAGE
-        Includes NS // EEE nameplate on the PCB board.
+     3. HERO 3D — MINIMAL FLOATING POWER ELECTRONICS MOTIF
+        Clean copper toroidal inductor + flux rings + MOSFET + cap.
+        No PCB slab; confined to the right-hand negative space.
      ------------------------------------------------------------ */
   (function initHero3D() {
     try {
@@ -1634,127 +1682,36 @@ canvas{ display:block; }
       renderer.setClearColor(0x000000, 0);
 
       var scene = new THREE.Scene();
-      var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
-      camera.position.set(0, 3.6, 9.8);
+      var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 120);
+      camera.position.set(0, 1.9, 10.4);
 
       var stage = new THREE.Group();
-      stage.rotation.x = 0.6;
-      stage.rotation.z = -0.16;
-      stage.position.set(0.95, -0.15, 0);
+      stage.position.set(2.55, 0.15, 0);
       scene.add(stage);
 
-      /* ---------- PCB Board Substrate ---------- */
-      var boardGeo = new THREE.BoxGeometry(6.6, 0.16, 4.0);
-      var boardMat = new THREE.MeshStandardMaterial({
-        color: 0x0c131c,
-        metalness: 0.55,
-        roughness: 0.58
-      });
-      var board = new THREE.Mesh(boardGeo, boardMat);
-      stage.add(board);
-
-      /* ---------- Silkscreen Nameplate: NS // EEE ---------- */
-      (function addBoardNameplate() {
-        var c = document.createElement('canvas');
-        c.width = 512;
-        c.height = 128;
-        var ctx = c.getContext('2d');
-        if (!ctx) return;
-
-        ctx.clearRect(0, 0, c.width, c.height);
-
-        // Subtle technical frame
-        ctx.strokeStyle = 'rgba(245,158,11,0.45)';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
-
-        // Corner ticks
-        ctx.fillStyle = 'rgba(6,182,212,0.9)';
-        ctx.fillRect(14, 14, 22, 5);
-        ctx.fillRect(14, 14, 5, 22);
-        ctx.fillRect(c.width - 36, c.height - 19, 22, 5);
-        ctx.fillRect(c.width - 19, c.height - 36, 5, 22);
-
-        // Nameplate text
-        ctx.font = '600 46px "JetBrains Mono", monospace';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#fbbf24';
-        ctx.fillText('NS', 42, c.height / 2 - 2);
-
-        ctx.fillStyle = '#67e8f9';
-        ctx.fillText('// EEE', 136, c.height / 2 - 2);
-
-        ctx.font = '500 18px "JetBrains Mono", monospace';
-        ctx.fillStyle = 'rgba(203,213,225,0.78)';
-        ctx.fillText('NIRANJAN SABARINATH', 42, c.height - 26);
-
-        var tex = new THREE.CanvasTexture(c);
-        tex.minFilter = THREE.LinearFilter;
-        tex.magFilter = THREE.LinearFilter;
-        var mat = new THREE.MeshBasicMaterial({
-          map: tex,
-          transparent: true,
-          opacity: 0.92,
-          depthWrite: false
-        });
-        var plane = new THREE.Mesh(new THREE.PlaneGeometry(1.95, 0.49), mat);
-        plane.rotation.x = -Math.PI / 2;
-        plane.position.set(1.75, 0.095, -1.25);
-        stage.add(plane);
-      })();
-
-      // Copper/gold board edge trim
-      var edgeGeo = new THREE.BoxGeometry(6.68, 0.04, 4.08);
-      var edgeMat = new THREE.MeshBasicMaterial({
-        color: 0xc27811,
-        transparent: true,
-        opacity: 0.55,
-        wireframe: true
-      });
-      stage.add(new THREE.Mesh(edgeGeo, edgeMat));
-
-      /* ---------- Copper PCB Traces ---------- */
-      var traceMat = new THREE.MeshBasicMaterial({
-        color: 0xd97706,
-        transparent: true,
-        opacity: 0.72
-      });
-      var tracePaths = [
-        { w: 1.15, d: 0.09, x: -2.05, z: -0.55 },
-        { w: 0.09, d: 1.2, x: -1.5, z: -0.05 },
-        { w: 1.55, d: 0.09, x: -0.82, z: 0.55 },
-        { w: 0.09, d: 1.0, x: -0.12, z: 1.0 },
-        { w: 1.4, d: 0.09, x: 0.55, z: 1.48 },
-        { w: 1.15, d: 0.09, x: 1.95, z: 1.28 },
-        { w: 0.09, d: 0.85, x: 2.48, z: 0.88 }
-      ];
-      tracePaths.forEach(function (t) {
-        var m = new THREE.Mesh(new THREE.BoxGeometry(t.w, 0.03, t.d), traceMat);
-        m.position.set(t.x, 0.1, t.z);
-        stage.add(m);
-      });
-
-      /* ---------- Toroidal Inductor (Ferrite Core + Helical Copper Winding) ---------- */
+      /* ---------- Main Toroidal Inductor ---------- */
       var inductorGroup = new THREE.Group();
-      inductorGroup.position.set(-0.35, 0.14, 0.02);
+      inductorGroup.rotation.x = 0.52;
+      inductorGroup.rotation.z = -0.18;
       stage.add(inductorGroup);
 
-      var R = 0.96;
-      var rCore = 0.29;
+      var R = 0.92;
+      var rCore = 0.27;
 
-      var coreGeo = new THREE.TorusGeometry(R, rCore, 18, 48);
-      var coreMat = new THREE.MeshStandardMaterial({
-        color: 0x1e2636,
-        metalness: 0.8,
-        roughness: 0.45
-      });
-      var coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      var coreMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(R, rCore, 20, 56),
+        new THREE.MeshStandardMaterial({
+          color: 0x1b2332,
+          metalness: 0.85,
+          roughness: 0.4
+        })
+      );
       coreMesh.rotation.x = -Math.PI / 2;
-      coreMesh.position.y = rCore + 0.05;
       inductorGroup.add(coreMesh);
 
+      // Helical copper winding
       var turns = 12;
-      var segs = 180;
+      var segs = 200;
       var helixPts = [];
       for (var hi = 0; hi < segs; hi++) {
         var u = hi / segs;
@@ -1763,124 +1720,111 @@ canvas{ display:block; }
         var rr = rCore * 1.03;
         var hx = (R + rr * Math.cos(theta)) * Math.cos(phi);
         var hz = (R + rr * Math.cos(theta)) * Math.sin(phi);
-        var hy = rCore + 0.05 + rr * Math.sin(theta);
+        var hy = rr * Math.sin(theta);
         helixPts.push(new THREE.Vector3(hx, hy, hz));
       }
       var helixCurve = new THREE.CatmullRomCurve3(helixPts, true);
-      var coilGeo = new THREE.TubeGeometry(helixCurve, 240, 0.025, 6, true);
+      var coilGeo = new THREE.TubeGeometry(helixCurve, 260, 0.024, 6, true);
       var copperMat = new THREE.MeshStandardMaterial({
         color: 0xe0860b,
         metalness: 0.95,
-        roughness: 0.25,
+        roughness: 0.24,
         emissive: 0x4a2200,
-        emissiveIntensity: 0.38
+        emissiveIntensity: 0.42
       });
       inductorGroup.add(new THREE.Mesh(coilGeo, copperMat));
 
+      // Soft magnetic flux rings
       var fluxRing1 = new THREE.Mesh(
-        new THREE.TorusGeometry(R + 0.24, 0.008, 6, 64),
-        new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.26 })
+        new THREE.TorusGeometry(R + 0.24, 0.007, 6, 64),
+        new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.36 })
       );
       fluxRing1.rotation.x = Math.PI / 2;
-      fluxRing1.position.y = 0.34;
       inductorGroup.add(fluxRing1);
 
       var fluxRing2 = new THREE.Mesh(
-        new THREE.TorusGeometry(R + 0.48, 0.006, 6, 64),
-        new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.2 })
+        new THREE.TorusGeometry(R + 0.48, 0.005, 6, 64),
+        new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.26 })
       );
       fluxRing2.rotation.x = Math.PI / 2;
-      fluxRing2.position.y = 0.34;
       inductorGroup.add(fluxRing2);
 
-      /* ---------- Power MOSFET Package + Heatsink Tab ---------- */
+      /* ---------- Small Floating MOSFET Package ---------- */
       var mosfetGroup = new THREE.Group();
-      mosfetGroup.position.set(-2.2, 0.14, 0.35);
+      mosfetGroup.position.set(-1.55, -0.88, 0.2);
+      mosfetGroup.rotation.set(0.35, 0.5, 0.1);
       stage.add(mosfetGroup);
 
-      var bodyMat = new THREE.MeshStandardMaterial({
-        color: 0x161c26,
-        metalness: 0.5,
-        roughness: 0.52
-      });
-      var body = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.26, 0.58), bodyMat);
-      body.position.y = 0.13;
-      mosfetGroup.add(body);
+      var mosBody = new THREE.Mesh(
+        new THREE.BoxGeometry(0.56, 0.18, 0.4),
+        new THREE.MeshStandardMaterial({ color: 0x161c26, metalness: 0.55, roughness: 0.5 })
+      );
+      mosfetGroup.add(mosBody);
 
-      var tabMat = new THREE.MeshStandardMaterial({
-        color: 0xc28436,
-        metalness: 0.92,
-        roughness: 0.28
-      });
-      var tab = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.44, 0.06), tabMat);
-      tab.position.set(0, 0.28, -0.3);
-      mosfetGroup.add(tab);
+      var mosTab = new THREE.Mesh(
+        new THREE.BoxGeometry(0.56, 0.3, 0.045),
+        new THREE.MeshStandardMaterial({ color: 0xc28436, metalness: 0.92, roughness: 0.26 })
+      );
+      mosTab.position.set(0, 0.14, -0.2);
+      mosfetGroup.add(mosTab);
 
-      var pinMat = new THREE.MeshStandardMaterial({
-        color: 0xcbd5e1,
-        metalness: 0.9,
-        roughness: 0.24
-      });
-      [-0.24, 0, 0.24].forEach(function (px) {
-        var pin = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.045, 0.3), pinMat);
-        pin.position.set(px, 0.02, 0.42);
-        mosfetGroup.add(pin);
-      });
-
-      /* ---------- Output Capacitor ---------- */
+      /* ---------- Small Floating Output Capacitor ---------- */
       var capGroup = new THREE.Group();
-      capGroup.position.set(1.85, 0.14, 0.42);
+      capGroup.position.set(1.45, -0.78, -0.15);
+      capGroup.rotation.set(-0.25, -0.4, 0.2);
       stage.add(capGroup);
 
       var capCan = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.29, 0.29, 0.76, 24),
-        new THREE.MeshStandardMaterial({
-          color: 0x1e2633,
-          metalness: 0.85,
-          roughness: 0.32
-        })
+        new THREE.CylinderGeometry(0.22, 0.22, 0.56, 22),
+        new THREE.MeshStandardMaterial({ color: 0x1e2633, metalness: 0.85, roughness: 0.32 })
       );
-      capCan.position.y = 0.38;
       capGroup.add(capCan);
 
       var capTop = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.295, 0.295, 0.08, 24),
-        new THREE.MeshStandardMaterial({
-          color: 0x9aa8bc,
-          metalness: 0.95,
-          roughness: 0.2
-        })
+        new THREE.CylinderGeometry(0.225, 0.225, 0.06, 22),
+        new THREE.MeshStandardMaterial({ color: 0x9aa8bc, metalness: 0.95, roughness: 0.2 })
       );
-      capTop.position.y = 0.78;
+      capTop.position.y = 0.29;
       capGroup.add(capTop);
 
       var capBand = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.302, 0.302, 0.1, 24, 1, true),
-        new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.78 })
+        new THREE.CylinderGeometry(0.23, 0.23, 0.08, 22, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.8 })
       );
-      capBand.position.y = 0.55;
+      capBand.position.y = 0.06;
       capGroup.add(capBand);
 
-      /* ---------- Switching Pulse Dot ---------- */
+      /* ---------- Orbiting Switching Pulse ---------- */
       var pulseDot = new THREE.Mesh(
-        new THREE.SphereGeometry(0.06, 10, 10),
+        new THREE.SphereGeometry(0.055, 12, 12),
         new THREE.MeshBasicMaterial({ color: 0x06b6d4 })
       );
       stage.add(pulseDot);
 
-      /* ---------- Lighting ---------- */
-      scene.add(new THREE.AmbientLight(0x455572, 1.0));
+      var pulseRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.09, 0.115, 24),
+        new THREE.MeshBasicMaterial({
+          color: 0x06b6d4,
+          transparent: true,
+          opacity: 0.55,
+          side: THREE.DoubleSide
+        })
+      );
+      stage.add(pulseRing);
 
-      var keyLight = new THREE.DirectionalLight(0xe2ecff, 1.35);
-      keyLight.position.set(-5, 9, 6);
+      /* ---------- Lighting ---------- */
+      scene.add(new THREE.AmbientLight(0x4a5a78, 1.05));
+
+      var keyLight = new THREE.DirectionalLight(0xe2ecff, 1.25);
+      keyLight.position.set(-4, 8, 7);
       scene.add(keyLight);
 
-      var copperLight = new THREE.PointLight(0xf59e0b, 1.8, 0, 2);
-      copperLight.position.set(3.8, 3.4, 3.8);
+      var copperLight = new THREE.PointLight(0xf59e0b, 2.2, 0, 2);
+      copperLight.position.set(3.2, 2.4, 4.2);
       scene.add(copperLight);
 
-      var cyanLight = new THREE.PointLight(0x06b6d4, 1.5, 0, 2);
-      cyanLight.position.set(-3.4, 2.8, 4.0);
+      var cyanLight = new THREE.PointLight(0x06b6d4, 1.9, 0, 2);
+      cyanLight.position.set(-3.0, -2.2, 4.4);
       scene.add(cyanLight);
 
       function resize() {
@@ -1915,28 +1859,36 @@ canvas{ display:block; }
         rafId = null;
         if (!running) return;
 
-        spin += 0.0024;
+        spin += 0.0026;
 
-        curX += (mouseX - curX) * 0.05;
-        curY += (mouseY - curY) * 0.05;
+        curX += (mouseX - curX) * 0.055;
+        curY += (mouseY - curY) * 0.055;
 
-        var autoY = hasFinePointer ? Math.sin(spin * 0.45) * 0.14 : spin * 0.45;
-        stage.rotation.y = -0.16 + autoY + curX * 0.36;
-        stage.rotation.x = 0.6 + curY * 0.18;
+        if (hasFinePointer) {
+          stage.rotation.y = curX * 0.42 + Math.sin(spin * 0.4) * 0.08;
+          stage.rotation.x = curY * 0.22;
+        } else {
+          stage.rotation.y = spin * 0.42;
+          stage.rotation.x = Math.sin(spin * 0.55) * 0.14;
+        }
 
-        fluxRing1.rotation.z = spin * 0.9;
+        inductorGroup.rotation.y = spin * 0.55;
+        fluxRing1.rotation.z = spin * 0.85;
         fluxRing2.rotation.z = -spin * 0.55;
 
-        var pt = (spin * 0.28) % 1;
-        pulseDot.position.set(
-          -1.9 + pt * 4.2,
-          0.18,
-          0.92 + Math.sin(pt * Math.PI * 2) * 0.34
-        );
+        mosfetGroup.rotation.y = 0.5 + Math.sin(spin * 0.7) * 0.25;
+        capGroup.rotation.y = -0.4 + Math.cos(spin * 0.6) * 0.25;
 
-        camera.position.x = curX * 0.55;
-        camera.position.y = 3.6 - curY * 0.38;
-        camera.lookAt(0.35, 0.15, 0);
+        var pt = (spin * 0.22) % 1;
+        var ang = pt * Math.PI * 2;
+        var orbR = R + 0.55;
+        pulseDot.position.set(Math.cos(ang) * orbR, Math.sin(ang * 2) * 0.16, Math.sin(ang) * orbR);
+        pulseRing.position.copy(pulseDot.position);
+        pulseRing.lookAt(camera.position);
+
+        camera.position.x = curX * 0.38;
+        camera.position.y = 1.9 - curY * 0.28;
+        camera.lookAt(1.8, 0.05, 0);
 
         renderer.render(scene, camera);
         rafId = requestAnimationFrame(frame);
@@ -1999,7 +1951,7 @@ canvas{ display:block; }
   })();
 
   /* ------------------------------------------------------------
-     4. SCROLL-CONTROLLED BACKGROUND 3D EEE ELEMENTS
+     4. SCROLL-SYNCED BACKGROUND 3D EEE ELEMENTS
      ------------------------------------------------------------ */
   (function initBgScroll3D() {
     try {
@@ -2034,11 +1986,11 @@ canvas{ display:block; }
       dirLight.position.set(-4, 8, 6);
       scene.add(dirLight);
 
-      var amberLight = new THREE.PointLight(0xf59e0b, 1.1, 30, 2);
+      var amberLight = new THREE.PointLight(0xf59e0b, 1.0, 30, 2);
       amberLight.position.set(4, 2, 5);
       scene.add(amberLight);
 
-      var cyanLight = new THREE.PointLight(0x06b6d4, 1.0, 30, 2);
+      var cyanLight = new THREE.PointLight(0x06b6d4, 0.9, 30, 2);
       cyanLight.position.set(-4, -2, 5);
       scene.add(cyanLight);
 
@@ -2067,24 +2019,24 @@ canvas{ display:block; }
       var matCyanBasic = new THREE.MeshBasicMaterial({
         color: 0x06b6d4,
         transparent: true,
-        opacity: 0.65
+        opacity: 0.62
       });
       var matAmberBasic = new THREE.MeshBasicMaterial({
         color: 0xf59e0b,
         transparent: true,
-        opacity: 0.6
+        opacity: 0.58
       });
 
       function createMiniToroid() {
         var g = new THREE.Group();
-        var R = 0.42, r = 0.13;
+        var R = 0.4, r = 0.125;
         var core = new THREE.Mesh(new THREE.TorusGeometry(R, r, 10, 24), matFerrite);
         core.rotation.x = -Math.PI / 2;
         g.add(core);
 
         var pts = [];
-        for (var i = 0; i < 48; i++) {
-          var u = i / 48;
+        for (var i = 0; i < 44; i++) {
+          var u = i / 44;
           var phi = u * Math.PI * 2;
           var theta = phi * 8;
           var rr = r * 1.04;
@@ -2095,10 +2047,10 @@ canvas{ display:block; }
           ));
         }
         var curve = new THREE.CatmullRomCurve3(pts, true);
-        var coil = new THREE.Mesh(new THREE.TubeGeometry(curve, 72, 0.014, 5, true), matCopper);
+        var coil = new THREE.Mesh(new THREE.TubeGeometry(curve, 68, 0.014, 5, true), matCopper);
         g.add(coil);
 
-        var ring = new THREE.Mesh(new THREE.TorusGeometry(R + 0.15, 0.005, 5, 32), matCyanBasic);
+        var ring = new THREE.Mesh(new THREE.TorusGeometry(R + 0.14, 0.005, 5, 30), matCyanBasic);
         ring.rotation.x = Math.PI / 2;
         g.add(ring);
         return g;
@@ -2106,50 +2058,50 @@ canvas{ display:block; }
 
       function createMiniCapacitor() {
         var g = new THREE.Group();
-        var can = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.58, 14), matDarkBody);
+        var can = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.55, 14), matDarkBody);
         g.add(can);
-        var top = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.205, 0.06, 14), matMetal);
-        top.position.y = 0.32;
+        var top = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.195, 0.06, 14), matMetal);
+        top.position.y = 0.3;
         g.add(top);
         var band = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.21, 0.21, 0.08, 14, 1, true),
+          new THREE.CylinderGeometry(0.2, 0.2, 0.075, 14, 1, true),
           matCyanBasic
         );
-        band.position.y = 0.1;
+        band.position.y = 0.09;
         g.add(band);
         return g;
       }
 
       function createMiniDiode() {
         var g = new THREE.Group();
-        var body = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.42, 10), matDarkBody);
+        var body = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.4, 10), matDarkBody);
         body.rotation.z = Math.PI / 2;
         g.add(body);
-        var band = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.07, 10), matMetal);
+        var band = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.065, 10), matMetal);
         band.rotation.z = Math.PI / 2;
-        band.position.x = 0.12;
+        band.position.x = 0.11;
         g.add(band);
-        var lead1 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.28, 6), matMetal);
+        var lead1 = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.26, 6), matMetal);
         lead1.rotation.z = Math.PI / 2;
-        lead1.position.x = -0.34;
+        lead1.position.x = -0.32;
         g.add(lead1);
-        var lead2 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.28, 6), matMetal);
+        var lead2 = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.26, 6), matMetal);
         lead2.rotation.z = Math.PI / 2;
-        lead2.position.x = 0.34;
+        lead2.position.x = 0.32;
         g.add(lead2);
         return g;
       }
 
       function createMiniMosfet() {
         var g = new THREE.Group();
-        var body = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.3), matDarkBody);
+        var body = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.15, 0.28), matDarkBody);
         g.add(body);
-        var tab = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.24, 0.04), matCopper);
-        tab.position.set(0, 0.06, -0.17);
+        var tab = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.22, 0.04), matCopper);
+        tab.position.set(0, 0.06, -0.16);
         g.add(tab);
-        [-0.13, 0, 0.13].forEach(function (px) {
-          var pin = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.16), matMetal);
-          pin.position.set(px, -0.02, 0.22);
+        [-0.12, 0, 0.12].forEach(function (px) {
+          var pin = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.028, 0.15), matMetal);
+          pin.position.set(px, -0.02, 0.2);
           g.add(pin);
         });
         return g;
@@ -2157,17 +2109,17 @@ canvas{ display:block; }
 
       function createMiniTransformer() {
         var g = new THREE.Group();
-        var core1 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.14, 0.46), matFerrite);
-        core1.position.y = 0.24;
+        var core1 = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.13, 0.42), matFerrite);
+        core1.position.y = 0.22;
         g.add(core1);
-        var core2 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.14, 0.46), matFerrite);
-        core2.position.y = -0.24;
+        var core2 = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.13, 0.42), matFerrite);
+        core2.position.y = -0.22;
         g.add(core2);
-        var coilL = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.3, 12), matCopper);
-        coilL.position.x = -0.14;
+        var coilL = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.28, 12), matCopper);
+        coilL.position.x = -0.13;
         g.add(coilL);
-        var coilR = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.3, 12), matCopper);
-        coilR.position.x = 0.14;
+        var coilR = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.28, 12), matCopper);
+        coilR.position.x = 0.13;
         g.add(coilR);
         return g;
       }
@@ -2175,18 +2127,18 @@ canvas{ display:block; }
       function createMiniResistor() {
         var g = new THREE.Group();
         var body = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.1, 0.1, 0.46, 10),
+          new THREE.CylinderGeometry(0.095, 0.095, 0.44, 10),
           new THREE.MeshStandardMaterial({ color: 0xb8a07a, roughness: 0.6, metalness: 0.1 })
         );
         body.rotation.z = Math.PI / 2;
         g.add(body);
-        var b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.104, 0.104, 0.045, 10), matAmberBasic);
+        var b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.042, 10), matAmberBasic);
         b1.rotation.z = Math.PI / 2;
-        b1.position.x = -0.1;
+        b1.position.x = -0.095;
         g.add(b1);
-        var b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.104, 0.104, 0.045, 10), matCyanBasic);
+        var b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.042, 10), matCyanBasic);
         b2.rotation.z = Math.PI / 2;
-        b2.position.x = 0.08;
+        b2.position.x = 0.075;
         g.add(b2);
         return g;
       }
@@ -2197,14 +2149,14 @@ canvas{ display:block; }
         for (var i = 0; i <= 40; i++) {
           var u = i / 40;
           pts.push(new THREE.Vector3(
-            (u - 0.5) * 1.5,
-            Math.sin(u * Math.PI * 4) * 0.18,
+            (u - 0.5) * 1.45,
+            Math.sin(u * Math.PI * 4) * 0.17,
             0
           ));
         }
         var curve = new THREE.CatmullRomCurve3(pts);
         var tube = new THREE.Mesh(
-          new THREE.TubeGeometry(curve, 60, 0.02, 5, false),
+          new THREE.TubeGeometry(curve, 56, 0.02, 5, false),
           matCyanBasic
         );
         g.add(tube);
@@ -2213,14 +2165,14 @@ canvas{ display:block; }
 
       function createMiniNode() {
         var g = new THREE.Group();
-        var pad = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 12), matCopper);
+        var pad = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 12), matCopper);
         pad.rotation.x = Math.PI / 2;
         g.add(pad);
         var sphere = new THREE.Mesh(
-          new THREE.SphereGeometry(0.08, 10, 10),
+          new THREE.SphereGeometry(0.075, 10, 10),
           matCyanBasic
         );
-        sphere.position.z = 0.08;
+        sphere.position.z = 0.075;
         g.add(sphere);
         return g;
       }
@@ -2249,12 +2201,12 @@ canvas{ display:block; }
       for (var i = 0; i < COUNT; i++) {
         var factory = factories[i % factories.length];
         var obj = factory();
-        var scale = 0.72 + rand() * 0.55;
+        var scale = 0.7 + rand() * 0.5;
         obj.scale.setScalar(scale);
 
         var z = -3.8 + rand() * 3.6;
         var x = (rand() - 0.5) * 9.5;
-        var u = 0.05 + (i / COUNT) * 0.9 + (rand() - 0.5) * 0.03;
+        var u = 0.05 + (i / COUNT) * 0.9 + (rand() - 0.5) * 0.02;
         u = Math.max(0.04, Math.min(0.96, u));
 
         obj.position.set(x, 0, z);
@@ -2265,9 +2217,11 @@ canvas{ display:block; }
           x: x,
           z: z,
           u: u,
-          spinSpeed: (rand() > 0.5 ? 1 : -1) * (0.25 + rand() * 0.45),
-          phase: rand() * Math.PI * 2,
-          depthFactor: 0.86 + (z + 3.8) / 3.6 * 0.2
+          baseRotX: (rand() - 0.5) * 0.8,
+          baseRotZ: (rand() - 0.5) * 0.8,
+          idleYawSpeed: (rand() > 0.5 ? 1 : -1) * (0.18 + rand() * 0.28),
+          idleTiltSpeed: 0.22 + rand() * 0.25,
+          phase: rand() * Math.PI * 2
         });
       }
 
@@ -2288,44 +2242,54 @@ canvas{ display:block; }
         return Math.max(document.documentElement.scrollHeight, window.innerHeight);
       }
 
-      function positionItems(scrollVal) {
+      function updatePositions(scrollVal) {
         var docH = getDocHeight();
         var visibleWorldH = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
         var visibleWorldW = visibleWorldH * camera.aspect;
-        var topDocY = scrollVal;
 
         for (var i = 0; i < items.length; i++) {
           var it = items[i];
           var docY = it.u * docH;
-          var screenDocOffset = (docY - topDocY) * it.depthFactor;
-          var normY = (screenDocOffset / H);
+          var screenDocOffset = docY - scrollVal;
+          var normY = screenDocOffset / H;
           var worldY = (0.5 - normY) * visibleWorldH;
-          var worldX = (it.x / 10) * visibleWorldW * 0.82;
+          var worldX = (it.x / 10) * visibleWorldW * 0.84;
 
           it.obj.position.x = worldX;
           it.obj.position.y = worldY;
           it.obj.position.z = it.z;
-
-          it.obj.rotation.y = it.phase + scrollVal * 0.0012 * it.depthFactor;
-          it.obj.rotation.x = Math.sin(scrollVal * 0.001 + it.phase) * 0.35;
         }
       }
 
       var running = true;
       var rafId = null;
+      var lastTime = performance.now();
 
-      function frame() {
+      function frame(now) {
         rafId = null;
         if (!running) return;
 
-        smoothScroll += (scrollY - smoothScroll) * 0.14;
-        positionItems(smoothScroll);
+        var dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        smoothScroll += (scrollY - smoothScroll) * 0.18;
+        updatePositions(smoothScroll);
+
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          it.obj.rotation.y += it.idleYawSpeed * dt;
+          it.obj.rotation.x = it.baseRotX + Math.sin(now * 0.00045 * it.idleTiltSpeed + it.phase) * 0.32;
+          it.obj.rotation.z = it.baseRotZ + Math.cos(now * 0.00035 * it.idleTiltSpeed + it.phase) * 0.22;
+        }
 
         renderer.render(scene, camera);
         rafId = requestAnimationFrame(frame);
       }
 
-      positionItems(scrollY);
+      updatePositions(scrollY);
+      for (var j = 0; j < items.length; j++) {
+        items[j].obj.rotation.set(items[j].baseRotX, items[j].phase, items[j].baseRotZ);
+      }
       renderer.render(scene, camera);
 
       if (!REDUCED) {
@@ -2344,6 +2308,7 @@ canvas{ display:block; }
             }
           } else {
             running = true;
+            lastTime = performance.now();
             if (rafId === null) rafId = requestAnimationFrame(frame);
           }
         });
@@ -2351,7 +2316,7 @@ canvas{ display:block; }
         window.addEventListener('scroll', function () {
           scrollY = window.scrollY || 0;
           smoothScroll = scrollY;
-          positionItems(scrollY);
+          updatePositions(scrollY);
           renderer.render(scene, camera);
         }, { passive: true });
       }
@@ -2363,7 +2328,7 @@ canvas{ display:block; }
           resize();
           scrollY = window.scrollY || 0;
           smoothScroll = scrollY;
-          positionItems(smoothScroll);
+          updatePositions(smoothScroll);
           renderer.render(scene, camera);
         }, 150);
       });
@@ -2561,3 +2526,5 @@ canvas{ display:block; }
 
 })();
 </script>
+</body>
+</html>
